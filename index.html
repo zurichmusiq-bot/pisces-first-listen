@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAIKA — PISCES. · het debuutalbum</title>
+<meta name="description" content="Pisces, het debuutalbum van Chaika. Voel de diepte. R&B / Afrobeat / Soca, Caribische roots, live gespeeld.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CHAIKA — PISCES.
+   Inhoud & merk: Claude-artifact "Chaika — Pisces (preview NL/EN)"
+   Filmische opbouw: gordoszn.com (intro-zoom, full-bleed hero,
+   outline-marquees, thermisch woordmerk, grain, liquid glass,
+   carousel, reveals) + één scroll-gescrubd hoofdstuk (HorizonX).
+   Geen dependencies. Alle beelden lokaal in assets/.
+   ============================================================ */
+:root{
+  --black:#070609;
+  --ink:#0e0c12;
+  --white:#f4f2ee;
+  --grey:#9a95a3;
+  --pink:#ff4fb0;
+  --teal:#6fd3c9;
+  --gold:#e8c58b;
+  --display:"Archivo","Helvetica Neue","Arial Black",Arial,sans-serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --mono:"Space Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,64px);
+  --hero-p:0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;position:fixed;inset:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+::selection{background:var(--pink);color:#fff}
+/* ?accent=red → de GORDO-rode variant */
+body.accent-red{--pink:#e10600;--teal:#00c8ff;--gold:#ffe600}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:900;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- INTRO ---------- */
+.intro{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.intro__glow{position:absolute;width:60vmin;height:60vmin;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--pink) 55%,transparent),transparent 70%);
+  filter:blur(45px);animation:introPulse 2.2s ease-out forwards}
+@keyframes introPulse{0%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+.intro__mark{position:relative;font-family:var(--display);font-weight:900;font-size:clamp(42px,9vw,120px);
+  letter-spacing:-.06em;line-height:1;text-transform:uppercase;color:var(--white);
+  animation:blast 2.1s cubic-bezier(.7,0,.85,.4) forwards}
+.intro__mark i{font-style:normal;color:var(--pink)}
+@keyframes blast{0%{opacity:0;transform:scale(.55)}18%{opacity:1;transform:scale(1)}55%{transform:scale(1.04)}100%{opacity:0;transform:scale(9)}}
+.intro__skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:none;border:0;
+  font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);cursor:pointer;padding:10px}
+.intro__skip:hover{color:var(--white)}
+.intro.is-done{opacity:0;pointer-events:none;transition:opacity .45s ease .05s}
+.intro.is-gone{display:none}
+main,.footer{transform:scale(.82);transform-origin:50% 30vh}
+body.zoomed main,body.zoomed .footer{transform:scale(1);transition:transform .75s cubic-bezier(.16,1,.3,1) .08s}
+body.settled main,body.settled .footer{transform:none;transition:none}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:500;
+  width:min(1040px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 10px 10px 24px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 40%,rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 12px 40px rgba(0,0,0,.45);
+  opacity:0;translate:0 -24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.nav.is-visible{opacity:1;translate:0 0}
+.nav__logo{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.nav__logo i{font-style:normal;color:var(--pink)}
+.nav__links{display:flex;gap:2px}
+.nav__links a{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.13em;padding:8px 12px;border-radius:999px;transition:background .25s,color .25s}
+.nav__links a:hover{background:rgba(255,255,255,.12)}
+.nav__links .nav__vip{color:var(--pink)}
+.nav__links .nav__vip:hover{background:color-mix(in srgb,var(--pink) 16%,transparent)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--grey);cursor:pointer}
+.lang button.is-on{background:var(--white);color:var(--black)}
+.nav__cta{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;padding:11px 20px;border-radius:999px;
+  background:var(--pink);color:#fff;white-space:nowrap;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 18px color-mix(in srgb,var(--pink) 35%,transparent)}
+.nav__cta:hover{transform:scale(1.05);box-shadow:0 6px 26px color-mix(in srgb,var(--pink) 55%,transparent)}
+.nav__burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.nav__burger span{display:block;width:20px;height:2px;background:var(--white);transition:transform .3s}
+.nav__burger.open span:first-child{transform:translateY(4px) rotate(45deg)}
+.nav__burger.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mobilemenu{position:fixed;inset:0;z-index:400;background:rgba(7,6,9,.78);
+  -webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .35s}
+.mobilemenu.open{opacity:1;pointer-events:auto}
+.mobilemenu a{font-family:var(--display);font-weight:800;font-size:clamp(36px,9vw,60px);text-transform:uppercase;line-height:1.15;letter-spacing:-.03em}
+
+/* ---------- SCROLL RAIL ---------- */
+.rail{position:fixed;right:0;top:0;width:2px;height:100vh;z-index:600;background:rgba(255,255,255,.07);pointer-events:none}
+.rail__fill{display:block;width:100%;height:0;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.hero__backdrop{position:absolute;inset:-8%;z-index:0;background:#08070b;
+  transform:scale(calc(1.06 + var(--hero-p) * .16));filter:blur(calc(var(--hero-p) * 5px));will-change:transform,filter}
+.hero__backdrop img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;opacity:.72}
+.hero__backdrop::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 45% 55% at 22% 78%,color-mix(in srgb,var(--pink) 30%,transparent),transparent 70%),
+             radial-gradient(ellipse 55% 50% at 82% 18%,rgba(60,90,190,.28),transparent 72%),
+             radial-gradient(ellipse 80% 90% at 50% 120%,rgba(20,10,30,.6),transparent 70%)}
+.hero__scrim{position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(5,4,8,.10),rgba(5,4,8,.68) 100%),
+  linear-gradient(180deg,rgba(5,4,8,.6) 0%,rgba(5,4,8,0) 28%,rgba(5,4,8,0) 58%,rgba(5,4,8,.93) 98%);
+  opacity:calc(1 + var(--hero-p) * .5)}
+.hero__bgtext{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;mix-blend-mode:lighten}
+.marq{display:flex;white-space:nowrap;font-family:var(--display);font-weight:900;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--pink) 42%,transparent);line-height:1;letter-spacing:-.02em}
+.marq span{padding-right:.18em}
+.hero__bgrow{position:absolute;font-size:clamp(64px,10vw,150px);display:flex;animation:marq 70s linear infinite}
+.hero__bgrow--top{top:7%}
+.hero__bgrow--bottom{bottom:6%;animation-duration:60s;animation-direction:reverse}
+.hero__bgrow .marq{transform:skewX(calc(var(--hero-p) * -6deg))}
+@keyframes marq{to{transform:translateX(-50%)}}
+.hero__content{position:relative;z-index:2;width:100%;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform,opacity}
+.hero__eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+.hero__title{font-family:var(--display);font-weight:900;font-size:clamp(82px,19vw,290px);line-height:.84;letter-spacing:-.06em;
+  text-transform:uppercase;position:relative;white-space:nowrap;
+  background:linear-gradient(to top,#101a8e 0%,#2453e6 15%,#00c8ff 33%,var(--teal) 50%,var(--pink) 74%,#ffb36b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 44px rgba(0,0,0,.6));
+  opacity:calc(1 - var(--hero-p) * 1.25);transform:translateY(calc(var(--hero-p) * -90px)) scale(calc(1 + var(--hero-p) * .3));
+  will-change:transform,opacity}
+.hero__title::before,.hero__title::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0;
+  -webkit-background-clip:initial;background-clip:initial;color:var(--pink)}
+.hero__title::before{animation:glitchR 5s infinite}
+.hero__title::after{color:rgba(255,255,255,.9);animation:glitchW 5s infinite}
+@keyframes glitchR{0%,91%,100%{opacity:0;transform:none;clip-path:none}92%{opacity:.9;transform:translate(-9px,3px);clip-path:inset(12% 0 58% 0)}93.5%{opacity:.9;transform:translate(7px,-2px);clip-path:inset(60% 0 8% 0)}95%{opacity:.85;transform:translate(-5px,1px);clip-path:inset(35% 0 40% 0)}96.5%{opacity:0}}
+@keyframes glitchW{0%,91.5%,100%{opacity:0;transform:none;clip-path:none}92.5%{opacity:.6;transform:translate(8px,-3px);clip-path:inset(45% 0 30% 0)}94%{opacity:.6;transform:translate(-6px,2px);clip-path:inset(5% 0 75% 0)}95.5%{opacity:0}}
+.hero__tagline{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(30px,4vw,58px);line-height:1;margin-top:8px;color:var(--white)}
+.hero__tags{margin-top:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#d3cfd8;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.hero__tags .sep{color:var(--pink)}
+.hero__wave{width:min(680px,92vw);height:100px;margin-top:2px;opacity:calc(1 - var(--hero-p))}
+.hero__actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn-pill{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;padding:15px 30px;border-radius:999px;
+  transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn-pill--fill{background:var(--pink);color:#fff;box-shadow:0 6px 26px color-mix(in srgb,var(--pink) 38%,transparent)}
+.btn-pill--fill:hover{transform:scale(1.04);box-shadow:0 8px 34px color-mix(in srgb,var(--pink) 60%,transparent)}
+.btn-pill--glass{background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);color:var(--white)}
+.btn-pill--glass:hover{background:rgba(255,255,255,.18);transform:scale(1.04)}
+.hero__release{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#cfcad4;
+  border-bottom:2px solid var(--pink);padding-bottom:7px}
+.hero__scroll{position:absolute;right:calc(var(--pad) + 8px);bottom:clamp(22px,3.5vh,44px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);writing-mode:vertical-rl;opacity:calc(1 - var(--hero-p) * 2)}
+.hero__scroll-line{width:1px;height:52px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.hero__scroll-line::after{content:"";position:absolute;top:0;left:0;width:100%;height:40%;background:var(--pink);animation:scrollhint 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes scrollhint{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+
+/* ---------- GLASS / REVEAL ---------- */
+.glass{border-radius:28px;position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.3),0 30px 80px rgba(0,0,0,.55)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-in{opacity:1;transform:none}
+.section{padding:clamp(60px,8vh,100px) var(--pad);position:relative}
+.section__index{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--pink);display:block;margin-bottom:12px;text-transform:uppercase}
+.section__title{font-family:var(--display);font-weight:900;font-size:clamp(38px,5.6vw,84px);line-height:.92;text-transform:uppercase;letter-spacing:-.04em;position:sticky;top:110px}
+.section__title::after{content:"";display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em;vertical-align:baseline}
+.section--center{display:block;text-align:center}
+.section--center .section__head{margin-bottom:clamp(34px,5vh,58px)}
+.section--center .section__title{position:static;font-size:clamp(42px,6.2vw,94px);margin-top:10px}
+.dot{display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em}
+
+/* ---------- TICKER ---------- */
+.ticker{overflow:hidden;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(120deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);position:relative}
+.ticker__track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__group{display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap}
+.ticker__item{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#cbc6d2}
+.ticker__diamond{width:8px;height:8px;background:var(--pink);flex:none;transform:rotate(45deg)}
+.ticker__item--hl{color:var(--white);font-weight:700}
+
+/* ---------- 01 PISCES ---------- */
+.album{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(32px,4.5vw,72px);max-width:1240px;margin:0 auto}
+.album .section__head{grid-column:1/-1;text-align:center;margin-bottom:8px}
+.album::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 50% at 78% 40%,color-mix(in srgb,var(--pink) 12%,transparent),transparent 70%);pointer-events:none}
+.album__body{position:relative}
+.album__body>p{font-size:clamp(15px,1.25vw,17.5px);color:#c9c4d0;margin-bottom:18px}
+.album__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
+.album__more-inner{overflow:hidden;min-height:0}
+.album__more.open{grid-template-rows:1fr}
+.album__more p{color:#c9c4d0;margin-bottom:14px;font-size:15px}
+.album__toggle{display:block;margin:6px auto 20px;background:none;border:0;padding:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);border-bottom:2px solid var(--pink);cursor:pointer}
+.album__toggle:hover{color:var(--pink)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.stat{padding:14px 18px;border-radius:16px;min-width:130px}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:var(--white)}
+.stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.album__art{position:sticky;top:110px;align-self:start;margin:0;padding:10px;border-radius:22px}
+.album__art img{width:100%;display:block;border-radius:14px}
+.album__chip{position:absolute;bottom:24px;left:24px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:rgba(7,6,9,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+.quote{max-width:1100px;margin:clamp(40px,6vh,80px) auto 0;padding:clamp(28px,4vw,56px);text-align:center}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.2vw,44px);line-height:1.25;color:var(--white)}
+.quote cite{display:block;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink);font-style:normal}
+
+/* ---------- PINNED CHAPTER (HorizonX-knipoog) ---------- */
+.chapters{height:300vh;position:relative}
+.chapters__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,color-mix(in srgb,var(--pink) 12%,transparent),transparent 70%),#070609}
+.chapters__monolith{position:absolute;width:clamp(170px,20vw,320px);height:clamp(290px,50vh,540px);border-radius:40% 40% 18% 18%/22% 22% 12% 12%;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%,color-mix(in srgb,var(--teal) 18%,transparent));
+  border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 40px 120px rgba(0,0,0,.7),0 0 90px color-mix(in srgb,var(--pink) 20%,transparent);
+  transform:translateY(calc(var(--p) * -60px)) rotateY(calc(var(--p) * 200deg)) scale(calc(.8 + var(--p) * .35));
+  filter:blur(calc(var(--p) * 2px));opacity:calc(.35 + var(--p) * .65)}
+.chapters__monolith::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(to bottom,transparent 40%,color-mix(in srgb,var(--pink) 45%,transparent));mix-blend-mode:screen}
+.chapters__beats{position:relative;z-index:2;width:100%;padding:0 var(--pad);text-align:center}
+.beat{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 var(--pad)}
+.beat__no{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--pink);text-transform:uppercase}
+.beat__title{font-family:var(--display);font-weight:900;font-size:clamp(42px,7.5vw,120px);line-height:.9;text-transform:uppercase;letter-spacing:-.05em;margin:12px 0}
+.beat__title::after{content:"";display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em}
+.beat__sub{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.chapters__label{position:absolute;left:var(--pad);bottom:36px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey)}
+.chapters__bar{position:absolute;right:var(--pad);bottom:36px;width:min(220px,30vw);height:2px;background:rgba(255,255,255,.14)}
+.chapters__bar span{display:block;height:100%;width:0;background:var(--pink)}
+
+/* ---------- 02 LIVE ---------- */
+.live{position:relative;overflow:hidden;padding:0;min-height:92svh;display:flex;align-items:center}
+.live__bg{position:absolute;inset:0}
+.live__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55;filter:grayscale(.15) contrast(1.05)}
+.live__bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(7,6,9,.2),rgba(7,6,9,.9) 85%),
+             linear-gradient(180deg,rgba(7,6,9,.75),transparent 25%,transparent 70%,rgba(7,6,9,.85))}
+.live__inner{position:relative;z-index:2;width:100%;padding:clamp(80px,12vh,140px) var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.live__title{font-family:var(--display);font-weight:900;font-size:clamp(44px,7.5vw,120px);line-height:.9;text-transform:uppercase;letter-spacing:-.05em}
+.live__title::after{content:"";display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em}
+.live__copy{max-width:560px;color:#d0cbd6;font-size:clamp(15px,1.3vw,17px)}
+.eventcard{width:min(760px,100%);padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:1fr auto;gap:18px 24px;align-items:center;text-align:left}
+.eventcard__date{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.eventcard__city{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,46px);line-height:1;text-transform:uppercase;letter-spacing:-.03em;margin-top:6px}
+.eventcard__venue{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+.eventcard__meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.eventcard__pill{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#d6d1da;white-space:nowrap}
+.eventcard__link{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--white);border-bottom:1px solid var(--pink);padding-bottom:4px;justify-self:center}
+.eventcard__link:hover{color:var(--pink)}
+
+/* ---------- 03 MERCH ---------- */
+.merch::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 55%,color-mix(in srgb,var(--pink) 10%,transparent),transparent 70%);pointer-events:none}
+.merch__copy{max-width:620px;margin:0 auto clamp(30px,5vh,56px);text-align:center;color:#c9c4d0}
+.merch__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;max-width:1240px;margin:0 auto 20px;position:relative}
+.merch__nav{display:flex;gap:10px}
+.arrow{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--white);cursor:pointer;
+  background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);transition:background .25s,transform .25s}
+.arrow:hover{background:var(--pink);transform:scale(1.07)}
+.merch__rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px var(--pad) 26px;
+  scroll-padding-left:var(--pad);scrollbar-width:none;position:relative;cursor:grab}
+.merch__rail::-webkit-scrollbar{display:none}
+.merch__rail.dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.product{flex:0 0 clamp(250px,23vw,310px);scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.5);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.product:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.3)}
+.product__media{position:relative;aspect-ratio:1;margin:10px 10px 0;border-radius:14px;overflow:hidden;background:#15131a}
+.product__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.product:hover .product__media img{transform:scale(1.06)}
+.product__badge{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:7px 13px;border-radius:999px;background:rgba(7,6,9,.6);border:1px solid rgba(255,255,255,.22)}
+.product__body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product__name{font-family:var(--display);font-weight:800;font-size:17px;text-transform:uppercase;line-height:1.1;letter-spacing:-.02em}
+.product__desc{font-size:12.5px;color:var(--grey)}
+.product__soon{margin-top:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);padding-top:12px}
+.merch__progress{max-width:1240px;margin:6px auto 0;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.merch__progress-bar{height:100%;width:8%;background:var(--pink);transition:width .2s}
+.merch__cta{display:flex;justify-content:center;margin-top:26px}
+
+/* ---------- 04 MUZIEK ---------- */
+.music::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 55% at 60% 45%,color-mix(in srgb,var(--teal) 10%,transparent),transparent 70%);pointer-events:none}
+.music__content{max-width:1240px;margin:0 auto;padding:clamp(16px,2.4vw,32px);display:flex;flex-direction:column;gap:26px;text-align:left}
+.releases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.release{padding:10px 10px 18px;border-radius:18px;display:flex;flex-direction:column;gap:6px;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.release:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.3)}
+.release__art{border-radius:12px;overflow:hidden;aspect-ratio:1;background:#15131a}
+.release__art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.release:hover .release__art img{transform:scale(1.06)}
+.release__meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);padding:4px 6px 0}
+.release__name{font-family:var(--display);font-weight:900;font-size:clamp(17px,1.7vw,24px);text-transform:uppercase;line-height:1;padding:0 6px;letter-spacing:-.02em}
+.release__sub{font-size:12px;color:var(--grey);padding:0 6px}
+.release__link{margin-top:auto;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:0 6px;color:var(--white)}
+.release__link:hover{color:var(--pink)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px;margin-left:auto}
+.eq i{display:block;width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,var(--teal),var(--pink));transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.music__foot{display:flex;justify-content:center}
+
+/* ---------- 05 OVER ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:clamp(32px,4.5vw,72px);max-width:1240px;margin:0 auto}
+.about .section__head{grid-column:1/-1;text-align:center;margin-bottom:8px}
+.about__body>p{font-size:clamp(15px,1.25vw,17.5px);color:#c9c4d0;margin-bottom:18px}
+.about__links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);transition:background .25s,transform .25s}
+.chip:hover{background:var(--pink);transform:scale(1.05)}
+.about__photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:start;position:sticky;top:110px}
+.about__photos figure{padding:8px;border-radius:18px;overflow:hidden}
+.about__photos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:12px;
+  filter:brightness(.82) contrast(1.1) saturate(.82)}
+/* grade: donkere randen + roze/zeegroene tint, het gezicht blijft leesbaar */
+.about__photos figure::after{content:"";position:absolute;inset:8px;border-radius:12px;pointer-events:none;
+  background:
+    linear-gradient(160deg,color-mix(in srgb,var(--pink) 28%,transparent) 0%,transparent 42%),
+    linear-gradient(20deg,color-mix(in srgb,var(--teal) 20%,transparent) 0%,transparent 50%),
+    linear-gradient(0deg,rgba(7,6,9,.72) 0%,rgba(7,6,9,.18) 35%,transparent 70%)}
+.about__photos figure:last-child{transform:translateY(28px)}
+
+/* ---------- PHOTO MARQUEE ---------- */
+.strip{padding:clamp(40px,6vh,80px) 0;overflow:hidden;position:relative}
+.strip::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 55%,color-mix(in srgb,var(--pink) 12%,transparent),transparent 70%);pointer-events:none}
+.strip__row{display:flex;gap:16px;width:max-content;animation:marq 50s linear infinite;position:relative}
+.strip__row--rev{animation-duration:44s;animation-direction:reverse}
+.strip__row:hover{animation-play-state:paused}
+.strip__card{flex:none;width:clamp(220px,24vw,340px);padding:8px;border-radius:18px;transition:transform .35s,border-color .35s;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)}
+.strip__card:hover{transform:scale(1.04) rotate(-.5deg);border-color:rgba(255,255,255,.3)}
+.strip__card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+
+/* ---------- NEWSLETTER / FOOTER ---------- */
+.follow{padding:clamp(50px,7vh,90px) var(--pad);position:relative}
+.follow::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 70% at 50% 50%,color-mix(in srgb,var(--pink) 12%,transparent),transparent 70%);pointer-events:none}
+.follow__inner{max-width:1240px;margin:0 auto;padding:clamp(26px,3.5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;text-align:left}
+.follow__title{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.4vw,48px);text-transform:uppercase;line-height:1;letter-spacing:-.03em}
+.follow__sub{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--grey);margin-top:8px}
+.follow__links{display:flex;gap:10px;flex-wrap:wrap}
+.footer{padding:48px var(--pad) 28px}
+.footer__top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+.footer__logo{font-family:var(--display);font-weight:900;font-size:32px;letter-spacing:-.06em;text-transform:uppercase}
+.footer__logo i{font-style:normal;color:var(--pink)}
+.footer__nav{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.footer__nav a:hover{color:var(--white)}
+.footer__bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+/* ---------- TOAST ---------- */
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);z-index:950;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:13px 24px;border-radius:999px;background:rgba(7,6,9,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.22);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1100px){.releases{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  .product,.release,.glass,.arrow,.album__art,.about__photos figure,.strip__card,.eventcard,.stat,.chip,.album__chip,.product__badge{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(24,22,30,.92)}
+  .ticker{background-color:rgba(18,16,23,.96)}
+  .nav__links,.nav__cta{display:none}
+  .nav__burger{display:flex}
+  .nav{padding:10px 14px;width:calc(100% - 24px)}
+  .nav__logo{font-size:19px}
+  .lang button{padding:5px 9px;font-size:10px}
+  .section{grid-template-columns:1fr}
+  .album,.about{grid-template-columns:1fr}
+  .album__art,.about__photos{position:static}
+  .section__title{position:static}
+  .hero__title{font-size:clamp(62px,18vw,118px)}
+  .hero__bgrow{font-size:clamp(108px,23vw,190px);-webkit-text-stroke-width:2px}
+  .hero__bgrow--top{top:14%}.hero__bgrow--bottom{bottom:11%}
+  .hero__scroll{display:none}
+  .hero__tags{flex-direction:column;gap:10px;font-size:10px}
+  .hero__tags .sep{display:none}
+  .hero__actions{flex-direction:column;align-items:center}
+  .btn-pill{width:min(320px,86vw);text-align:center}
+  .hero__release{font-size:9.5px;letter-spacing:.16em}
+  .eventcard{grid-template-columns:1fr;text-align:center}
+  .eventcard__meta{align-items:center}
+  .eventcard__link{justify-self:center}
+  .merch__head{flex-direction:column;align-items:center;text-align:center}
+  .merch__rail{padding:10px 20px 24px;scroll-padding-left:20px}
+  .product{flex:0 0 min(300px,80vw)}
+  .releases{grid-template-columns:1fr 1fr}
+  .about__photos{grid-template-columns:1fr 1fr}
+  .chapters{height:250vh}
+  .beat__title{font-size:clamp(36px,10vw,70px)}
+  .live{min-height:0}
+  .live__inner{padding:70px var(--pad)}
+  .footer__top,.footer__bottom{justify-content:center;text-align:center}
+}
+@media(max-width:520px){.releases{grid-template-columns:1fr}.about__photos{grid-template-columns:1fr}.about__photos figure:last-child{transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .hero__bgrow,.ticker__track,.strip__row{animation:none!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro__glow"></div>
+  <div class="intro__mark">PISCE<i>S.</i></div>
+  <button class="intro__skip" id="skip">Skip intro &rarr;</button>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav__logo">CHAIKA<i>.</i></a>
+  <div class="nav__links">
+    <a href="#pisces" data-nl="PISCES" data-en="PISCES">PISCES</a>
+    <a href="#live" data-nl="LIVE" data-en="LIVE">LIVE</a>
+    <a href="#merch" data-nl="MERCH" data-en="MERCH">MERCH</a>
+    <a href="#muziek" data-nl="MUZIEK" data-en="MUSIC">MUZIEK</a>
+    <a href="#over" data-nl="OVER CHAIKA" data-en="ABOUT CHAIKA">OVER CHAIKA</a>
+    <a href="private.html" class="nav__vip" data-nl="FIRST LISTEN" data-en="FIRST LISTEN">FIRST LISTEN</a>
+  </div>
+  <div class="lang" role="group" aria-label="Taal">
+    <button id="langNL" class="is-on" aria-pressed="true">NL</button>
+    <button id="langEN" aria-pressed="false">EN</button>
+  </div>
+  <a href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener" class="nav__cta" data-nl="VOLG CHAIKA" data-en="FOLLOW CHAIKA">VOLG CHAIKA</a>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</nav>
+<div class="mobilemenu" id="mobileMenu">
+  <a href="#pisces">Pisces</a><a href="#live">Live</a><a href="#merch">Merch</a><a href="#muziek">Muziek</a><a href="#over">Over Chaika</a>
+  <a href="private.html" style="color:var(--pink)">First Listen</a>
+  <a href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener" class="red" style="color:var(--pink)">Volg Chaika</a>
+</div>
+<div class="rail"><span class="rail__fill" id="railFill"></span></div>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero__backdrop" id="heroBackdrop"><img src="assets/pisces-hero-1600.webp" alt=""></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__bgtext" aria-hidden="true">
+    <div class="hero__bgrow hero__bgrow--top"><div class="marq"><span>PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;</span><span>PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;PISCES&nbsp;</span></div></div>
+    <div class="hero__bgrow hero__bgrow--bottom"><div class="marq"><span>CHAIKA&nbsp;CHAIKA&nbsp;CHAIKA&nbsp;CHAIKA&nbsp;</span><span>CHAIKA&nbsp;CHAIKA&nbsp;CHAIKA&nbsp;CHAIKA&nbsp;</span></div></div>
+  </div>
+  <div class="hero__content" id="heroContent">
+    <p class="hero__eyebrow" data-nl="HET DEBUUTALBUM VAN CHAIKA" data-en="CHAIKA'S DEBUT ALBUM">HET DEBUUTALBUM VAN CHAIKA</p>
+    <h1 class="hero__title" data-text="PISCES.">PISCES.</h1>
+    <p class="hero__tagline" data-nl="Voel de diepte." data-en="Feel the depth.">Voel de diepte.</p>
+    <p class="hero__tags"><span>R&amp;B / AFROBEAT / SOCA</span><span class="sep">·</span><span data-nl="CARIBISCHE ROOTS · LIVE GESPEELD" data-en="CARIBBEAN ROOTS · PLAYED LIVE">CARIBISCHE ROOTS · LIVE GESPEELD</span></p>
+    <canvas class="hero__wave" id="heroWave" aria-hidden="true"></canvas>
+    <div class="hero__actions">
+      <a class="btn-pill btn-pill--fill" href="#pisces" data-nl="ONTDEK PISCES" data-en="DISCOVER PISCES">ONTDEK PISCES</a>
+      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener" data-nl="LUISTER OP SPOTIFY" data-en="LISTEN ON SPOTIFY">LUISTER OP SPOTIFY</a>
+    </div>
+    <a class="hero__release" href="#live" data-nl="RELEASE-EVENT · 30 NOV 2026 · ROTTERDAM" data-en="RELEASE SHOW · 30 NOV 2026 · ROTTERDAM">RELEASE-EVENT · 30 NOV 2026 · ROTTERDAM</a>
+  </div>
+  <div class="hero__scroll"><span>Scroll</span><div class="hero__scroll-line"></div></div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Album details">
+  <div class="ticker__track"><div class="ticker__group">
+    <span class="ticker__item ticker__item--hl">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="CARIBISCHE ROOTS" data-en="CARIBBEAN ROOTS">CARIBISCHE ROOTS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="LIVE INSTRUMENTATIE" data-en="LIVE INSTRUMENTATION">LIVE INSTRUMENTATIE</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">PAPIAMENTU</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">30 NOV 2026 · ROTTERDAM</span><span class="ticker__diamond"></span>
+  </div><div class="ticker__group" aria-hidden="true">
+    <span class="ticker__item ticker__item--hl">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">CARIBISCHE ROOTS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">LIVE INSTRUMENTATIE</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">PAPIAMENTU</span><span class="ticker__diamond"></span>
+    <span class="ticker__item">30 NOV 2026 · ROTTERDAM</span><span class="ticker__diamond"></span>
+  </div></div>
+</div>
+
+<!-- 01 PISCES -->
+<section class="section album" id="pisces">
+  <div class="section__head"><span class="section__index">01 — PISCES</span><h2 class="section__title" data-nl="EEN WERELD DIE VAN BINNENUIT GROEIT." data-en="A WORLD THAT GROWS FROM WITHIN.">EEN WERELD DIE VAN BINNENUIT GROEIT.</h2></div>
+  <div class="album__body">
+    <p class="reveal" data-nl="Pisces is Chaika’s debuutalbum en een persoonlijk nieuw hoofdstuk. Ze verbindt haar Caribische achtergrond met een diepere, introspectieve sound — R&amp;B, Afrobeat en Soca, tot leven gebracht met live-instrumentatie." data-en="Pisces is Chaika’s debut album and a personal new chapter. She connects her Caribbean roots to a deeper, introspective sound — R&amp;B, Afrobeat and Soca, brought to life with live instrumentation.">Pisces is Chaika’s debuutalbum en een persoonlijk nieuw hoofdstuk. Ze verbindt haar Caribische achtergrond met een diepere, introspectieve sound — R&amp;B, Afrobeat en Soca, tot leven gebracht met live-instrumentatie.</p>
+    <div class="album__more" id="albumMore"><div class="album__more-inner">
+      <p data-nl="Het sterrenbeeld Vissen staat voor dualiteit, diepte, intuïtie en de kracht van water. Die symboliek loopt door de teksten, de beelden en de liveshow. Papiamentu speelt een belangrijke rol in het project." data-en="The Pisces sign stands for duality, depth, intuition and the power of water. That symbolism runs through the lyrics, the imagery and the live show. Papiamentu plays an important role in the project.">Het sterrenbeeld Vissen staat voor dualiteit, diepte, intuïtie en de kracht van water. Die symboliek loopt door de teksten, de beelden en de liveshow. Papiamentu speelt een belangrijke rol in het project.</p>
+      <p data-nl="Releasesdatum album: wordt nog bekendgemaakt. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen." data-en="Album release date: to be announced. Drums, percussion, bass and backing vocals are recorded live wherever possible.">Releasesdatum album: wordt nog bekendgemaakt. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen.</p>
+    </div></div>
+    <button class="album__toggle" id="albumToggle" aria-expanded="false" aria-controls="albumMore">Show more</button>
+    <div class="stats">
+      <div class="stat glass reveal"><b>12</b><span data-nl="albumtracks" data-en="album tracks">albumtracks</span></div>
+      <div class="stat glass reveal"><b>+2</b><span data-nl="bonustracks" data-en="bonus tracks">bonustracks</span></div>
+      <div class="stat glass reveal"><b>Live</b><span data-nl="drums, percussie, bas" data-en="drums, percussion, bass">drums, percussie, bas</span></div>
+    </div>
+  </div>
+  <figure class="album__art glass reveal">
+    <img src="assets/pisces-artwork-1200.webp" alt="Pisces-artwork: zwart-witportret van Chaika, omringd door fijne lijntekeningen van vissen, met daarboven de titel Pisces.">
+    <figcaption class="album__chip">PISCES<span style="color:var(--pink)">.</span> Debuutalbum</figcaption>
+  </figure>
+</section>
+
+<div class="quote glass reveal">
+  <blockquote data-nl="“Een intieme dialoog tussen ziel en geluid, die hoop en verbinding uitstraalt.”" data-en="“An intimate dialogue between soul and sound, radiating hope and connection.”">“Een intieme dialoog tussen ziel en geluid, die hoop en verbinding uitstraalt.”</blockquote>
+  <cite data-nl="— CHAIKA OVER PISCES" data-en="— CHAIKA ON PISCES">— CHAIKA OVER PISCES</cite>
+</div>
+
+<!-- PINNED CHAPTER -->
+<section class="chapters" id="chapters">
+  <div class="chapters__pin" id="chaptersPin">
+    <div class="chapters__monolith"></div>
+    <div class="chapters__beats">
+      <div class="beat" data-beat="0"><span class="beat__no">PISCES — 01 / 03</span><h3 class="beat__title" data-nl="DUALITEIT." data-en="DUALITY.">DUALITEIT.</h3><p class="beat__sub" data-nl="Twee kanten, één stroom" data-en="Two sides, one current">Twee kanten, één stroom</p></div>
+      <div class="beat" data-beat="1"><span class="beat__no">PISCES — 02 / 03</span><h3 class="beat__title" data-nl="DIEPTE." data-en="DEPTH.">DIEPTE.</h3><p class="beat__sub" data-nl="Scroll bestuurt de scène" data-en="Scroll drives the scene">Scroll bestuurt de scène</p></div>
+      <div class="beat" data-beat="2"><span class="beat__no">PISCES — 03 / 03</span><h3 class="beat__title" data-nl="INTUÏTIE." data-en="INTUITION.">INTUÏTIE.</h3><p class="beat__sub" data-nl="Tussen water en wijsheid" data-en="Between water and wisdom">Tussen water en wijsheid</p></div>
+    </div>
+    <span class="chapters__label">Pisces — scroll-scrubbed chapter</span>
+    <div class="chapters__bar"><span id="chaptersBar"></span></div>
+  </div>
+</section>
+
+<!-- 02 LIVE -->
+<section class="live" id="live">
+  <div class="live__bg"><img src="assets/chaika-hero-1100.webp" alt="Chaika in een rode varsityjas tijdens de Pisces-fotoshoot."></div>
+  <div class="live__inner">
+    <span class="section__index">02 — LIVE</span>
+    <h2 class="live__title reveal" data-nl="PISCES KOMT TOT LEVEN." data-en="PISCES COMES ALIVE.">PISCES KOMT TOT LEVEN.</h2>
+    <p class="live__copy reveal" data-nl="Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie volgen; houd Instagram in de gaten voor de laatste updates." data-en="Celebrate the arrival of Pisces live with Chaika and her band. Start time and ticket info will follow; keep an eye on Instagram for the latest updates.">Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie volgen; houd Instagram in de gaten voor de laatste updates.</p>
+    <div class="eventcard glass reveal">
+      <div>
+        <span class="eventcard__date">MA 30 NOV 2026</span>
+        <div class="eventcard__city">ROTTERDAM<span style="color:var(--pink)">,</span> NL</div>
+        <div class="eventcard__venue">ZUIDPLEIN THEATER · PISCES RELEASE-EVENT</div>
+      </div>
+      <div class="eventcard__meta">
+        <span class="eventcard__pill" data-nl="AANVANG VOLGT" data-en="START TIME TBA">AANVANG VOLGT</span>
+        <span class="eventcard__pill" data-nl="TICKETS VOLGT" data-en="TICKETS TBA">TICKETS VOLGT</span>
+      </div>
+      <a class="eventcard__link" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener" data-nl="TICKETUPDATES OP INSTAGRAM ↗" data-en="TICKET UPDATES ON INSTAGRAM ↗">TICKETUPDATES OP INSTAGRAM ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MERCH -->
+<section class="section section--center merch" id="merch">
+  <div class="section__head"><span class="section__index">03 — MERCH</span><h2 class="section__title">PISCES MERCH.</h2></div>
+  <p class="merch__copy reveal" data-nl="Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden worden binnenkort bekendgemaakt." data-en="A first look at the Pisces collection. Prices, sizes and ordering details will be announced soon.">Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden worden binnenkort bekendgemaakt.</p>
+  <div class="merch__head">
+    <div class="merch__nav"><button class="arrow" id="merchPrev" aria-label="Vorige">&larr;</button><button class="arrow" id="merchNext" aria-label="Volgende">&rarr;</button></div>
+    <span class="section__index" data-nl="6 ONTWERPPREVIEWS" data-en="6 DESIGN PREVIEWS">6 ONTWERPPREVIEWS</span>
+  </div>
+  <div class="merch__rail" id="merchRail"></div>
+  <div class="merch__progress"><div class="merch__progress-bar" id="merchProgress"></div></div>
+  <div class="merch__cta"><a class="btn-pill btn-pill--glass" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener" data-nl="MERCHUPDATES OP INSTAGRAM ↗" data-en="MERCH UPDATES ON INSTAGRAM ↗">MERCHUPDATES OP INSTAGRAM ↗</a></div>
+</section>
+
+<!-- 04 MUZIEK -->
+<section class="section section--center music" id="muziek">
+  <div class="section__head"><span class="section__index" data-nl="04 — MUZIEK" data-en="04 — MUSIC">04 — MUZIEK</span><h2 class="section__title" data-nl="EERDER UITGEBRACHT." data-en="PREVIOUSLY RELEASED.">EERDER UITGEBRACHT.</h2></div>
+  <div class="music__content glass reveal">
+    <div class="releases" id="releases"></div>
+    <div class="music__foot"><a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener" data-nl="ALLE MUZIEK OP SPOTIFY ↗" data-en="ALL MUSIC ON SPOTIFY ↗">ALLE MUZIEK OP SPOTIFY ↗</a></div>
+  </div>
+</section>
+
+<!-- 05 OVER -->
+<section class="section about" id="over">
+  <div class="section__head"><span class="section__index" data-nl="05 — OVER CHAIKA" data-en="05 — ABOUT CHAIKA">05 — OVER CHAIKA</span><h2 class="section__title" data-nl="WIE IS CHAIKA?" data-en="WHO IS CHAIKA?">WIE IS CHAIKA?</h2></div>
+  <div class="about__body">
+    <p class="reveal" data-nl="Chaika is geboren en opgegroeid op Curaçao. Haar muzikale reis begon in 2015; een jaar later, in 2016, bracht ze haar eerste single “Abo Mi Ke” uit." data-en="Chaika was born and raised on Curaçao. Her musical journey began in 2015; a year later, in 2016, she released her first single “Abo Mi Ke”.">Chaika is geboren en opgegroeid op Curaçao. Haar muzikale reis begon in 2015; een jaar later, in 2016, bracht ze haar eerste single “Abo Mi Ke” uit.</p>
+    <p class="reveal" data-nl="Ze schrijft haar eigen teksten en is betrokken bij het hele creatieve proces, van sound tot visuals. In haar muziek staan kracht, kwetsbaarheid en zelfliefde centraal." data-en="She writes her own lyrics and is involved in the entire creative process, from sound to visuals. Strength, vulnerability and self-love are at the heart of her music.">Ze schrijft haar eigen teksten en is betrokken bij het hele creatieve proces, van sound tot visuals. In haar muziek staan kracht, kwetsbaarheid en zelfliefde centraal.</p>
+    <p class="reveal" data-nl="Met Pisces zet ze haar volgende stap: haar eigen geluid, haar eigen verhaal." data-en="With Pisces she takes her next step: her own sound, her own story.">Met Pisces zet ze haar volgende stap: haar eigen geluid, haar eigen verhaal.</p>
+    <div class="about__links">
+      <a class="chip" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+      <a class="chip" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗</a>
+    </div>
+  </div>
+  <div class="about__photos reveal">
+    <figure class="glass"><img src="assets/chaika-portrait-2-1100.webp" alt="Chaika zittend in een rode varsityjas, hand op haar borst."></figure>
+    <figure class="glass"><img src="assets/chaika-portrait-4-1100.webp" alt="Chaika in een rode varsityjas met haar hand in haar haar."></figure>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<section class="strip" aria-label="Beelden uit de wereld van Pisces">
+  <div class="strip__row" id="stripA"></div>
+  <div class="strip__row strip__row--rev" id="stripB"></div>
+</section>
+
+<!-- FOLLOW -->
+<section class="follow">
+  <div class="follow__inner glass">
+    <div>
+      <h2 class="follow__title" data-nl="PISCES — TUSSEN WATER EN WIJSHEID." data-en="PISCES — BETWEEN WATER AND WISDOM.">PISCES — TUSSEN WATER EN WIJSHEID.</h2>
+      <p class="follow__sub" data-nl="Volg Chaika voor releasedatum, tickets en merch." data-en="Follow Chaika for the release date, tickets and merch.">Volg Chaika voor releasedatum, tickets en merch.</p>
+    </div>
+    <div class="follow__links">
+      <a class="btn-pill btn-pill--fill" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__logo">CHAIKA<i>.</i></div>
+    <div class="footer__nav">
+      <a href="#pisces">Pisces</a><a href="#live">Live</a><a href="#merch">Merch</a><a href="#muziek">Muziek</a><a href="#over">Over Chaika</a><a href="private.html">First Listen</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span data-nl="© 2026 CHAIKA. ALLE RECHTEN VOORBEHOUDEN." data-en="© 2026 CHAIKA. ALL RIGHTS RESERVED.">© 2026 CHAIKA. ALLE RECHTEN VOORBEHOUDEN.</span>
+    <span>Pisces — Voel de diepte.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const railFill = document.getElementById("railFill");
+  const params = new URLSearchParams(location.search);
+  if(params.get("accent")==="red") document.body.classList.add("accent-red");
+
+  /* ---------- INTRO ---------- */
+  const intro=document.getElementById("intro"), nav=document.getElementById("nav"), skip=document.getElementById("skip");
+  const noIntro=params.has("nointro");
+  let done=false;
+  function endIntro(){
+    if(done)return; done=true;
+    intro.classList.add("is-done");
+    document.body.classList.remove("locked");
+    document.body.classList.add("zoomed");
+    if(noIntro) document.body.classList.add("settled");
+    nav.classList.add("is-visible");
+    setTimeout(()=>intro.classList.add("is-gone"),noIntro?60:520);
+    setTimeout(()=>document.body.classList.add("settled"),noIntro?80:950);
+  }
+  skip.addEventListener("click",endIntro);
+  if(noIntro) endIntro(); else setTimeout(endIntro, reduce?100:2150);
+
+  /* ---------- HERO WAVE (canvas) ---------- */
+  const wave=document.getElementById("heroWave");
+  if(wave){
+    const ctx=wave.getContext("2d");
+    const DPR=Math.min(window.devicePixelRatio||1,2);
+    function size(){wave.width=wave.clientWidth*DPR;wave.height=wave.clientHeight*DPR}
+    size();window.addEventListener("resize",size);
+    const LAYERS=[{amp:.42,freq:1.9,speed:.9,alpha:.85,lw:1.6},{amp:.3,freq:2.7,speed:-1.2,alpha:.55,lw:1.2},{amp:.5,freq:1.3,speed:.6,alpha:.4,lw:1.2},{amp:.22,freq:3.6,speed:1.6,alpha:.35,lw:1}];
+    function ramp(){
+      const c=getComputedStyle(document.body);
+      const pink=c.getPropertyValue("--pink").trim()||"#ff4fb0";
+      const teal=c.getPropertyValue("--teal").trim()||"#6fd3c9";
+      const g=ctx.createLinearGradient(0,0,wave.width,0);
+      [[0,"#101a8e"],[.18,"#2453e6"],[.38,"#00c8ff"],[.56,teal],[.76,pink],[1,"#ffb36b"]].forEach(([p,col])=>g.addColorStop(p,col));
+      return g;
+    }
+    function draw(t){
+      const w=wave.width,h=wave.height;
+      ctx.clearRect(0,0,w,h);
+      const grad=ramp();
+      ctx.globalCompositeOperation="lighter";
+      for(const L of LAYERS){
+        ctx.beginPath();
+        for(let x=0;x<=w;x+=3){
+          const p=x/w, env=Math.pow(Math.sin(Math.PI*p),1.6);
+          const y=h/2+Math.sin(p*Math.PI*2*L.freq+t*L.speed)*Math.sin(p*Math.PI*2*(L.freq*.37)-t*L.speed*.7)*L.amp*env*(h/2-4);
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=grad;ctx.globalAlpha=L.alpha;ctx.lineWidth=L.lw*DPR;ctx.stroke();
+        ctx.globalAlpha=L.alpha*.16;ctx.lineTo(w,h/2);ctx.lineTo(0,h/2);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+      }
+      ctx.globalCompositeOperation="destination-in";ctx.globalAlpha=1;
+      const fade=ctx.createLinearGradient(0,0,w,0);
+      fade.addColorStop(0,"rgba(0,0,0,0)");fade.addColorStop(.12,"rgba(0,0,0,1)");fade.addColorStop(.88,"rgba(0,0,0,1)");fade.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation="source-over";
+    }
+    if(reduce){draw(1.7)}else{(function loop(){draw(performance.now()/1000);requestAnimationFrame(loop)})()}
+  }
+
+  /* ---------- MOUSE PARALLAX ---------- */
+  const heroContent=document.getElementById("heroContent"), heroBackdrop=document.getElementById("heroBackdrop");
+  if(!reduce && matchMedia("(pointer: fine)").matches){
+    let tx=0,ty=0,cx=0,cy=0;
+    window.addEventListener("mousemove",e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+    (function drift(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+      heroContent.style.translate=(cx*-14)+"px "+(cy*-10)+"px";
+      heroBackdrop.style.translate=(cx*10)+"px "+(cy*7)+"px";
+      requestAnimationFrame(drift)})();
+  }
+
+  /* ---------- REVEALS ---------- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}}),{threshold:.02,rootMargin:"0px 0px 80px 0px"});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  /* ---------- MERCH ---------- */
+  const PRODUCTS=[
+    {img:"merch-oversized-tee-900.webp",nl:"PISCES OVERSIZED T‑SHIRT",en:"PISCES OVERSIZED TEE",dnl:"Washed black · grote print voorop",den:"Washed black · large front print"},
+    {img:"merch-hoodie-900.webp",nl:"PISCES HOODIE",en:"PISCES HOODIE",dnl:"Washed black · logo voorop, print op de rug",den:"Washed black · front logo, back print"},
+    {img:"merch-tote-900.webp",nl:"PISCES TOTE BAG",en:"PISCES TOTE BAG",dnl:"Naturel canvas",den:"Natural canvas"},
+    {img:"tee-pink-900.webp",nl:"PISCES T‑SHIRT · ROZE",en:"PISCES TEE · PINK",dnl:"Zwart · roze print",den:"Black · pink print"},
+    {img:"tee-gold-900.webp",nl:"PISCES T‑SHIRT · GOUD",en:"PISCES TEE · GOLD",dnl:"Zwart · gouden print",den:"Black · gold print"},
+    {img:"tee-teal-900.webp",nl:"PISCES T‑SHIRT · ZEEGROEN",en:"PISCES TEE · SEA GREEN",dnl:"Zwart · zeegroene print",den:"Black · sea-green print"}
+  ];
+  const rail=document.getElementById("merchRail");
+  function renderProducts(lang){
+    rail.innerHTML=PRODUCTS.map((p,i)=>`
+      <article class="product reveal">
+        <div class="product__media"><img src="assets/${p.img}" alt="" loading="lazy"><span class="product__badge" data-nl="ONTWERPPREVIEW" data-en="DESIGN PREVIEW">ONTWERPPREVIEW</span></div>
+        <div class="product__body">
+          <h3 class="product__name" data-nl="${p.nl.replace(/"/g,'&quot;')}" data-en="${p.en.replace(/"/g,'&quot;')}">${p.nl}</h3>
+          <p class="product__desc" data-nl="${p.dnl.replace(/"/g,'&quot;')}" data-en="${p.den.replace(/"/g,'&quot;')}">${p.dnl}</p>
+          <span class="product__soon" data-nl="BINNENKORT VERKRIJGBAAR" data-en="COMING SOON">BINNENKORT VERKRIJGBAAR</span>
+        </div>
+      </article>`).join("");
+    applyLang(lang);
+    rail.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+    updMerch();
+  }
+
+  /* ---------- RELEASES ---------- */
+  const TRACKS=[
+    {img:"opium-cover-600.webp",year:"2023",name:"OPIUM",sub:""},
+    {img:"sxtape-cover-800.webp",year:"2024",name:"SXTAPE",sub:""},
+    {img:"island-girl-cover-600.webp",year:"2024",name:"ISLAND GIRL",sub:"met BB BAD"},
+    {img:"choria-cover-600.webp",year:"2025",name:"CHÒRIA",sub:""}
+  ];
+  document.getElementById("releases").innerHTML=TRACKS.map(t=>`
+    <article class="release reveal">
+      <div class="release__art"><img src="assets/${t.img}" alt="Cover van ${t.name}" loading="lazy"></div>
+      <span class="release__meta">SINGLE · ${t.year}</span>
+      <h3 class="release__name">${t.name}</h3>
+      ${t.sub?`<span class="release__sub">${t.sub}</span>`:""}
+      <a class="release__link" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗ <span class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></span></a>
+    </article>`).join("");
+  document.querySelectorAll("#releases .reveal").forEach(el=>io.observe(el));
+
+  /* ---------- PHOTO STRIP ---------- */
+  /* geen portretten uit #over hier — die staan al in de sectie erboven */
+  const PHOTOS=["pisces-artwork-1200.webp","chaika-hero-1100.webp","pisces-hero-1600.webp","merch-hoodie-900.webp","island-girl-cover-600.webp","choria-cover-600.webp"];
+  const card=src=>`<div class="strip__card"><img src="assets/${src}" alt="" loading="lazy"></div>`;
+  const track=list=>list.map(card).join("")+list.map(card).join("");
+  document.getElementById("stripA").innerHTML=track(PHOTOS.slice(0,3));
+  document.getElementById("stripB").innerHTML=track(PHOTOS.slice(3).concat(PHOTOS[0]));
+
+  /* ---------- CAROUSEL ---------- */
+  const merchProgress=document.getElementById("merchProgress");
+  function updMerch(){
+    const max=rail.scrollWidth-rail.clientWidth;
+    merchProgress.style.width=(8+(max>0?rail.scrollLeft/max:0)*92)+"%";
+  }
+  const step=()=>{const c=rail.querySelector(".product");return c?c.getBoundingClientRect().width+16:300};
+  document.getElementById("merchPrev").addEventListener("click",()=>rail.scrollBy({left:-step()*2,behavior:"smooth"}));
+  document.getElementById("merchNext").addEventListener("click",()=>rail.scrollBy({left:step()*2,behavior:"smooth"}));
+  rail.addEventListener("scroll",updMerch,{passive:true});
+  let dragStartX=0,dragScroll=0,dragging=false;
+  rail.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dragging=true;dragStartX=e.clientX;dragScroll=rail.scrollLeft;rail.classList.add("dragging")});
+  window.addEventListener("pointermove",e=>{if(dragging)rail.scrollLeft=dragScroll-(e.clientX-dragStartX)});
+  window.addEventListener("pointerup",()=>{dragging=false;rail.classList.remove("dragging")});
+  window.addEventListener("resize",()=>{updMerch();onScroll()});
+
+  /* ---------- SCROLL: hero, chapters, rail, reveal-vangnet ---------- */
+  const hero=document.getElementById("hero"),chapters=document.getElementById("chapters"),pins=document.querySelectorAll(".beat"),bar=document.getElementById("chaptersBar");
+  let ticking=false;
+  function updRail(){const max=document.documentElement.scrollHeight-innerHeight;railFill.style.height=(max>0?(scrollY/max)*100:0)+"%"}
+  function onScroll(){
+    const y=window.scrollY;
+    /* bij een directe sprong nooit blanco secties achterlaten */
+    document.querySelectorAll(".reveal:not(.is-in)").forEach(el=>{
+      if(el.getBoundingClientRect().top < innerHeight*.92){el.classList.add("is-in");io.unobserve(el)}
+    });
+    const hp=Math.min(1,Math.max(0,y/(hero.offsetHeight||1)));
+    hero.style.setProperty("--hero-p",hp.toFixed(4));
+    const top=chapters.offsetTop, span=chapters.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,(y-top)/(span||1)));
+    chapters.style.setProperty("--p",p.toFixed(4));
+    bar.style.width=(p*100)+"%";
+    pins.forEach((el,i)=>{
+      const center=i/(pins.length-1), d=Math.abs(p-center), o=Math.max(0,1-d*2.4);
+      el.style.opacity=o.toFixed(3);
+      el.style.transform="translateY(calc(-50% + "+((p-center)*-140).toFixed(1)+"px)) scale("+(.9+o*.1).toFixed(3)+")";
+      el.style.filter="blur("+((1-o)*8).toFixed(1)+"px)";
+    });
+    updRail();ticking=false;
+  }
+  window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+  /* ---------- BIO TOGGLE ---------- */
+  const albumToggle=document.getElementById("albumToggle"),albumMore=document.getElementById("albumMore");
+  albumToggle.addEventListener("click",()=>{
+    const open=albumMore.classList.toggle("open");
+    albumToggle.textContent=currentLang==="en"?(open?"Show less":"Show more"):(open?"Toon minder":"Toon meer");
+    albumToggle.setAttribute("aria-expanded",String(open));
+    setTimeout(onScroll,650);
+  });
+
+  /* ---------- TAAL (NL/EN) ---------- */
+  let currentLang="nl";
+  function applyLang(lang){
+    currentLang=lang;
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-nl]").forEach(el=>{
+      const v=lang==="en"?el.getAttribute("data-en"):el.getAttribute("data-nl");
+      if(v) el.textContent=v;
+    });
+    document.getElementById("langNL").classList.toggle("is-on",lang==="nl");
+    document.getElementById("langEN").classList.toggle("is-on",lang==="en");
+    document.getElementById("langNL").setAttribute("aria-pressed",String(lang==="nl"));
+    document.getElementById("langEN").setAttribute("aria-pressed",String(lang==="en"));
+    albumToggle.textContent=lang==="en"?(albumMore.classList.contains("open")?"Show less":"Show more"):(albumMore.classList.contains("open")?"Toon minder":"Toon meer");
+  }
+  document.getElementById("langNL").addEventListener("click",()=>applyLang("nl"));
+  document.getElementById("langEN").addEventListener("click",()=>applyLang("en"));
+
+  /* ---------- MOBILE MENU ---------- */
+  const burger=document.getElementById("burger"),mobileMenu=document.getElementById("mobileMenu");
+  burger.addEventListener("click",()=>{burger.classList.toggle("open");mobileMenu.classList.toggle("open")});
+  mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{burger.classList.remove("open");mobileMenu.classList.remove("open")}));
+
+  /* ---------- INIT ---------- */
+  renderProducts("nl");
+  applyLang("nl");
+  onScroll();
+})();
+</script>
+</body>
+</html>

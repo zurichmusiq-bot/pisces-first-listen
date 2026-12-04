@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>PRIVATE LISTENING ROOM — CHAIKA · PISCES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070609; --white:#f4f2ee; --grey:#9a95a3;
+  --pink:#ff4fb0; --teal:#6fd3c9;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,64px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--black);color:var(--white);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:900;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.accent-red{--pink:#e10600;--teal:#00c8ff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+::selection{background:var(--pink);color:#fff}
+
+/* ---------- TOP BAR ---------- */
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--pad)}
+.top__logo{font-weight:900;font-size:20px;letter-spacing:-.05em;text-transform:uppercase}
+.top__logo i{font-style:normal;color:var(--pink)}
+.top__back{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:4px}
+.top__back:hover{color:var(--white);border-color:var(--pink)}
+.top__lock{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:8px}
+.top__lock::before{content:"";width:6px;height:6px;background:var(--pink);border-radius:50%;box-shadow:0 0 10px var(--pink)}
+
+/* ---------- GATE ---------- */
+.gate{position:relative;z-index:4;min-height:calc(100svh - 80px);display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(20px,4vh,60px) var(--pad) clamp(60px,8vh,110px);max-width:1400px;margin:0 auto}
+.gate.is-gone{display:none}
+.gate__art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 90px color-mix(in srgb,var(--pink) 12%,transparent)}
+.gate__art img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05)}
+.gate__art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,9,.5),transparent 45%)}
+.gate__chip{position:absolute;bottom:18px;left:18px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border-radius:999px;
+  background:rgba(7,6,9,.65);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.gate__body{max-width:560px}
+.gate__index{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);display:block;margin-bottom:18px}
+.gate__title{font-weight:900;font-size:clamp(50px,7vw,104px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.gate__title::after{content:"";display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em}
+.gate__sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,36px);line-height:1.2;margin-top:16px;color:#ddd6e0}
+.gate__meta{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);display:flex;gap:14px;flex-wrap:wrap}
+.gate__meta b{color:var(--white);font-weight:400}
+.gate__meta span::before{content:"·";color:var(--pink);margin-right:14px}
+.gate__meta span:first-child::before{content:none}
+.gate__form{margin-top:38px;display:flex;flex-direction:column;gap:12px}
+.gate__label{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.gate__row{display:flex;gap:10px;flex-wrap:wrap}
+.gate__input{flex:1;min-width:220px;padding:16px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  color:var(--white);font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;outline:none;transition:border-color .25s,background .25s}
+.gate__input::placeholder{color:#6a6570;letter-spacing:.08em}
+.gate__input:focus{border-color:var(--pink);background:rgba(255,255,255,.09)}
+.gate__input[aria-invalid="true"]{border-color:#ff5a5a}
+.gate__btn{padding:16px 30px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 26px color-mix(in srgb,var(--pink) 35%,transparent)}
+.gate__btn:hover{transform:scale(1.03);box-shadow:0 8px 34px color-mix(in srgb,var(--pink) 60%,transparent)}
+.gate__btn:disabled{opacity:.5;cursor:wait;transform:none}
+.gate__msg{min-height:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ff7a7a}
+.gate__msg.ok{color:var(--teal)}
+.gate__note{margin-top:24px;font-size:12.5px;line-height:1.6;color:var(--grey);max-width:420px}
+.gate__note strong{color:#cfc9d5;font-weight:500}
+.gate__err{margin-top:18px;padding:16px 20px;border-radius:14px;border:1px solid rgba(255,90,90,.4);background:rgba(255,90,90,.08);font-size:13px;line-height:1.5;color:#ffb3b3;display:none}
+.gate__err.show{display:block}
+
+/* ---------- LIBRARY ---------- */
+.lib{display:none;position:relative;z-index:4;max-width:1240px;margin:0 auto;padding:clamp(20px,4vh,50px) var(--pad) 160px}
+.lib.is-on{display:block}
+.lib__head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end;margin-bottom:44px}
+.lib__cover{aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.lib__cover img{width:100%;height:100%;object-fit:cover;display:block}
+.lib__eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);display:block;margin-bottom:12px}
+.lib__title{font-weight:900;font-size:clamp(44px,7vw,96px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.lib__title::after{content:"";display:inline-block;width:.17em;height:.17em;background:var(--pink);margin-left:.1em}
+.lib__sub{font-family:var(--serif);font-style:italic;font-size:22px;color:#cfc9d5;margin-top:10px}
+.lib__stats{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.tracklist{display:flex;flex-direction:column;gap:2px}
+.track{display:grid;grid-template-columns:46px minmax(0,1fr) auto 70px;gap:16px;align-items:center;padding:15px 18px;border-radius:14px;
+  border:1px solid transparent;background:rgba(255,255,255,.025);cursor:pointer;transition:background .2s,border-color .2s,transform .2s;text-align:left;width:100%;color:inherit}
+.track:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.track.is-playing{background:color-mix(in srgb,var(--pink) 12%,transparent);border-color:color-mix(in srgb,var(--pink) 45%,transparent)}
+.track__n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--grey)}
+.track.is-playing .track__n{color:var(--pink)}
+.track__title{font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.track__credit{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.track__state{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.track.is-playing .track__state{color:var(--pink)}
+.track__dur{font-family:var(--mono);font-size:11px;color:var(--grey);text-align:right}
+
+/* ---------- PLAYER ---------- */
+.player{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:600;width:min(760px,calc(100vw - 28px));
+  display:none;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 60px rgba(0,0,0,.6)}
+.player.is-on{display:flex}
+.player__art{width:42px;height:42px;border-radius:9px;overflow:hidden;flex:none}
+.player__art img{width:100%;height:100%;object-fit:cover;display:block}
+.player__meta{min-width:0;flex:1}
+.player__t{font-size:13px;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.player__s{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.player__ctl{display:flex;gap:4px;flex:none}
+.player__ctl button{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:var(--white);cursor:pointer;font-size:13px;display:grid;place-items:center;transition:background .2s}
+.player__ctl button:hover{background:var(--pink)}
+.player__ctl .main{background:var(--pink);width:38px;height:38px;font-size:14px}
+.player__bar{position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;cursor:pointer}
+.player__bar i{display:block;height:100%;width:0;background:var(--pink)}
+.player__time{font-family:var(--mono);font-size:9.5px;color:var(--grey);flex:none;min-width:76px;text-align:right}
+
+/* ---------- FOOT ---------- */
+.foot{position:relative;z-index:4;padding:0 var(--pad) 30px;max-width:1400px;margin:0 auto;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#5f5a68;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .gate{grid-template-columns:1fr;gap:30px;padding-top:10px}
+  .gate__art{max-width:340px;margin:0 auto;width:100%}
+  .gate__title{font-size:clamp(46px,12vw,80px)}
+  .lib__head{grid-template-columns:110px minmax(0,1fr);gap:18px}
+  .lib__title{font-size:clamp(38px,9vw,64px)}
+  .lib__sub{font-size:18px}
+  .track{grid-template-columns:32px minmax(0,1fr) 54px;gap:10px;padding:13px 12px}
+  .track__state{display:none}
+  .player{bottom:10px;padding:10px 12px;gap:10px}
+  .player__art,.player__time{display:none}
+  .top__lock{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="top__logo" href="index.html">CHAIKA<i>.</i></a>
+  <span class="top__lock">Private listening room</span>
+  <a class="top__back" href="index.html">← Terug naar de site</a>
+</div>
+
+<!-- GATE -->
+<section class="gate" id="gate">
+  <div class="gate__art">
+    <img src="private/cover.jpg" alt="PISCES — CHAIKA albumhoes">
+    <span class="gate__chip">Nog niet uitgebracht</span>
+  </div>
+  <div class="gate__body">
+    <span class="gate__index">00 — First listen</span>
+    <h1 class="gate__title">Private<br>listening room.</h1>
+    <p class="gate__sub">Voor de fans die als eerste mogen luisteren.</p>
+    <p class="gate__meta"><span><b id="metaCount">13</b> tracks</span><span><b id="metaDur">32</b> min</span><span>Exclusief · niet gedeeld</span></p>
+
+    <form class="gate__form" id="form" autocomplete="off">
+      <label class="gate__label" for="code">Jouw toegangscode</label>
+      <div class="gate__row">
+        <input class="gate__input" id="code" name="code" type="password" placeholder="CODE" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+        <button class="gate__btn" id="unlock" type="submit">Ontgrendelen</button>
+      </div>
+      <p class="gate__msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="gate__note"><strong>De code heb je van Chaika gekregen.</strong> Deel hem niet — de muziek is versleuteld opgeslagen en wordt pas hier, in jouw browser, ontsleuteld. Ververs de pagina en je moet de code opnieuw invullen.</p>
+    <div class="gate__err" id="ctxErr"></div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="lib" id="lib" aria-hidden="true">
+  <div class="lib__head">
+    <div class="lib__cover"><img src="private/cover.jpg" alt=""></div>
+    <div>
+      <span class="lib__eyebrow">Exclusive first listen · ontgrendeld</span>
+      <h2 class="lib__title">PISCES.</h2>
+      <p class="lib__sub">Voel de diepte.</p>
+      <p class="lib__stats" id="libStats"></p>
+    </div>
+  </div>
+  <div class="tracklist" id="tracklist"></div>
+</section>
+
+<div class="player" id="player" aria-hidden="true">
+  <div class="player__art"><img src="private/cover.jpg" alt=""></div>
+  <div class="player__meta">
+    <div class="player__t" id="pTitle">—</div>
+    <div class="player__s" id="pSub">Kies een track</div>
+  </div>
+  <div class="player__ctl">
+    <button id="pPrev" aria-label="Vorige">⏮</button>
+    <button id="pPlay" class="main" aria-label="Afspelen">▶</button>
+    <button id="pNext" aria-label="Volgende">⏭</button>
+  </div>
+  <span class="player__time" id="pTime">0:00 / 0:00</span>
+  <div class="player__bar" id="pBar"><i id="pFill"></i></div>
+</div>
+
+<div class="foot">
+  <span>© 2026 CHAIKA. Alle rechten voorbehouden.</span>
+  <span>PISCES — tussen water en wijsheid.</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  if(new URLSearchParams(location.search).get("accent")==="red") document.body.classList.add("accent-red");
+
+  const $=(id)=>document.getElementById(id);
+  const gate=$("gate"), lib=$("lib"), form=$("form"), input=$("code"), btn=$("unlock"), msg=$("msg");
+  const player=$("player"), audio=new Audio(), urls=new Map();
+  let vault=null, key=null, current=-1, busy=false, fails=0;
+
+  const b64=(s)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+  const cat=(a,b)=>{const u=new Uint8Array(a.length+b.length);u.set(a,0);u.set(b,a.length);return u};
+  const fmt=(s)=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+  const say=(t,ok)=>{msg.textContent=t;msg.classList.toggle("ok",!!ok)};
+
+  /* WebCrypto vereist een secure context (HTTPS of localhost) */
+  if(!window.crypto || !crypto.subtle){
+    $("ctxErr").classList.add("show");
+    $("ctxErr").textContent="Deze pagina kan de muziek hier niet ontsleutelen: open hem via HTTPS of localhost (http://192.168.x.x zonder certificaat blokkeert de browser-versleuteling).";
+    btn.disabled=true; input.disabled=true;
+    return;
+  }
+
+  fetch("private/vault.json",{cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("vault "+r.status);return r.json()})
+    .then(v=>{
+      vault=v;
+      $("metaCount").textContent=v.album.count;
+      $("metaDur").textContent=Math.round(v.album.duration/60);
+      $("libStats").textContent=v.album.artist+" · "+v.album.count+" tracks · "+Math.round(v.album.duration/60)+" min · exclusieve preview";
+    })
+    .catch(()=>{
+      $("ctxErr").classList.add("show");
+      $("ctxErr").textContent="De kluis kon niet worden geladen. Controleer of private/vault.json naast deze pagina staat.";
+      btn.disabled=true;
+    });
+
+  async function derive(code){
+    const enc=new TextEncoder();
+    const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      {name:"PBKDF2",salt:b64(vault.kdf.salt),iterations:vault.kdf.iter,hash:vault.kdf.hash},
+      base,{name:"AES-GCM",length:256},false,["decrypt"]
+    );
+  }
+
+  async function verify(k){
+    const v=vault.verifier;
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(v.iv),tagLength:128},k,cat(b64(v.ct),b64(v.tag)));
+    return new TextDecoder().decode(plain)===v.plain;
+  }
+
+  async function decryptTrack(i){
+    if(urls.has(i))return urls.get(i);
+    const r=await fetch("private/audio/"+vault.tracks[i].file,{cache:"no-store"});
+    if(!r.ok)throw new Error("audio "+r.status);
+    const raw=new Uint8Array(await r.arrayBuffer());
+    const iv=raw.slice(0,12), tag=raw.slice(12,28), ct=raw.slice(28);
+    const data=await crypto.subtle.decrypt({name:"AES-GCM",iv,tagLength:128},key,cat(ct,tag));
+    const url=URL.createObjectURL(new Blob([data],{type:vault.tracks[i].mime}));
+    urls.set(i,url);
+    return url;
+  }
+
+  form.addEventListener("submit",async(e)=>{
+    e.preventDefault();
+    if(!vault||busy)return;
+    const code=input.value.trim().toUpperCase();
+    if(!code){say("Vul je code in.");return}
+    busy=true; btn.disabled=true; say("Sleutel afleiden…");
+    /* kleine vertraging na foute pogingenRemt brute force in de browser */
+    if(fails>=3){say("Even wachten…");await new Promise(r=>setTimeout(r,4000))}
+    try{
+      const k=await derive(code);
+      if(!await verify(k)) throw new Error("bad");
+      key=k; fails=0; input.value=""; say("Ontgrendeld.",true);
+      buildLibrary();
+      gate.classList.add("is-gone");
+      lib.classList.add("is-on"); lib.setAttribute("aria-hidden","false");
+      player.classList.add("is-on"); player.setAttribute("aria-hidden","false");
+    }catch(err){
+      fails++; input.setAttribute("aria-invalid","true");
+      say(fails>=3?"Code klopt niet. Even pauzeren…":"Deze code klopt niet.");
+    }finally{
+      busy=false; btn.disabled=false;
+      setTimeout(()=>input.removeAttribute("aria-invalid"),1200);
+    }
+  });
+
+  function buildLibrary(){
+    const list=$("tracklist");
+    list.textContent="";
+    vault.tracks.forEach((t,i)=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="track"; b.dataset.i=String(i);
+      const n=document.createElement("span"); n.className="track__n"; n.textContent=String(i+1).padStart(2,"0");
+      const mid=document.createElement("span");
+      const ti=document.createElement("span"); ti.className="track__title"; ti.textContent=t.title;
+      mid.appendChild(ti);
+      if(t.credit){const c=document.createElement("span");c.className="track__credit";c.textContent=t.credit;mid.appendChild(c)}
+      const st=document.createElement("span"); st.className="track__state"; st.textContent="Afspeelbaar";
+      const d=document.createElement("span"); d.className="track__dur"; d.textContent=fmt(t.dur);
+      b.append(n,mid,st,d);
+      b.addEventListener("click",()=>play(i));
+      list.appendChild(b);
+    });
+  }
+
+  async function play(i){
+    if(i<0||i>=vault.tracks.length)return;
+    current=i;
+    const t=vault.tracks[i];
+    $("pTitle").textContent=t.title;
+    $("pSub").textContent=t.credit||("PISCES · track "+String(i+1).padStart(2,"0"));
+    $("pPlay").textContent="⏸";
+    document.querySelectorAll(".track").forEach(el=>{
+      const on=Number(el.dataset.i)===i;
+      el.classList.toggle("is-playing",on);
+      el.querySelector(".track__state").textContent=on?"Speelt af":"Afspeelbaar";
+    });
+    try{
+      $("pSub").textContent="Ontsleutelen…";
+      audio.src=await decryptTrack(i);
+      $("pSub").textContent=t.credit||("PISCES · track "+String(i+1).padStart(2,"0"));
+      await audio.play();
+    }catch(err){
+      $("pSub").textContent="Kon track niet laden";
+      $("pPlay").textContent="▶";
+    }
+  }
+
+  audio.addEventListener("timeupdate",()=>{
+    const d=audio.duration||vault?.tracks[current]?.dur||0;
+    $("pFill").style.width=(d?(audio.currentTime/d)*100:0)+"%";
+    $("pTime").textContent=fmt(audio.currentTime)+" / "+fmt(d);
+  });
+  audio.addEventListener("ended",()=>play(current+1));
+  audio.addEventListener("play",()=>{$("pPlay").textContent="⏸"});
+  audio.addEventListener("pause",()=>{$("pPlay").textContent="▶"});
+  $("pPlay").addEventListener("click",()=>{
+    if(current<0){play(0);return}
+    if(audio.paused) audio.play(); else audio.pause();
+  });
+  $("pPrev").addEventListener("click",()=>play(current<=0?vault.tracks.length-1:current-1));
+  $("pNext").addEventListener("click",()=>play(current+1));
+  $("pBar").addEventListener("click",(e)=>{
+    if(current<0||!audio.duration)return;
+    const r=$("pBar").getBoundingClientRect();
+    audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;
+  });
+  window.addEventListener("beforeunload",()=>{for(const u of urls.values())URL.revokeObjectURL(u)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "v": 1,
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iter": 310000,
+    "salt": "xNP6GaF9A83xKjYHQEnDJQ=="
+  },
+  "verifier": {
+    "iv": "StR6+oo3RcP44JA1",
+    "tag": "hdoDoARNGI20agjK0ZXeAw==",
+    "ct": "sC8DA/0waH8gA8XXY79Y",
+    "plain": "PISCES-VAULT-OK"
+  },
+  "album": {
+    "title": "PISCES",
+    "artist": "CHAIKA",
+    "count": 13,
+    "duration": 1941
+  },
+  "tracks": [
+    {
+      "n": 1,
+      "title": "Dimas",
+      "credit": "",
+      "file": "01.enc",
+      "mime": "audio/mpeg",
+      "dur": 136.2
+    },
+    {
+      "n": 2,
+      "title": "Abo So",
+      "credit": "",
+      "file": "02.enc",
+      "mime": "audio/mpeg",
+      "dur": 125.9
+    },
+    {
+      "n": 3,
+      "title": "Domina",
+      "credit": "",
+      "file": "03.enc",
+      "mime": "audio/mpeg",
+      "dur": 151.3
+    },
+    {
+      "n": 4,
+      "title": "Non Stop",
+      "credit": "",
+      "file": "04.enc",
+      "mime": "audio/mpeg",
+      "dur": 208.8
+    },
+    {
+      "n": 5,
+      "title": "TEMPU",
+      "credit": "",
+      "file": "05.enc",
+      "mime": "audio/mpeg",
+      "dur": 168
+    },
+    {
+      "n": 6,
+      "title": "Interlude",
+      "credit": "",
+      "file": "06.enc",
+      "mime": "audio/mpeg",
+      "dur": 110.6
+    },
+    {
+      "n": 7,
+      "title": "Sufisiente",
+      "credit": "",
+      "file": "07.enc",
+      "mime": "audio/mpeg",
+      "dur": 134.7
+    },
+    {
+      "n": 8,
+      "title": "Ora Bo No Tei",
+      "credit": "",
+      "file": "08.enc",
+      "mime": "audio/mpeg",
+      "dur": 105.1
+    },
+    {
+      "n": 9,
+      "title": "Mentira",
+      "credit": "",
+      "file": "09.enc",
+      "mime": "audio/mpeg",
+      "dur": 149.3
+    },
+    {
+      "n": 10,
+      "title": "Nami Tur Bo Love",
+      "credit": "met bjay",
+      "file": "10.enc",
+      "mime": "audio/mpeg",
+      "dur": 148.5
+    },
+    {
+      "n": 11,
+      "title": "Interlude (STAN)",
+      "credit": "",
+      "file": "11.enc",
+      "mime": "audio/mpeg",
+      "dur": 81.7
+    },
+    {
+      "n": 12,
+      "title": "Kurason Friu",
+      "credit": "met Devi Dev",
+      "file": "12.enc",
+      "mime": "audio/mpeg",
+      "dur": 210
+    },
+    {
+      "n": 13,
+      "title": "I Love U",
+      "credit": "met Skandal",
+      "file": "13.enc",
+      "mime": "audio/mpeg",
+      "dur": 211.1
+    }
+  ]
+}
