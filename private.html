@@ -222,7 +222,7 @@ button,input{font:inherit}
   const gate=$("gate"), lib=$("lib"), form=$("form"), input=$("code"), btn=$("unlock"), msg=$("msg");
   const player=$("player"), audio=new Audio(), urls=new Map();
   let vault=null, key=null, current=-1, busy=false, fails=0, LANG="nl";
-  const t=(nl,en)=>LANG==="en"?en:nl;
+  const L=(nl,en)=>LANG==="en"?en:nl;
   function applyLang(lang){
     LANG=lang; document.documentElement.lang=lang;
     document.querySelectorAll("[data-nl]").forEach(el=>{const v=lang==="en"?el.getAttribute("data-en"):el.getAttribute("data-nl");if(v)el.textContent=v;});
@@ -230,8 +230,8 @@ button,input{font:inherit}
     $("langEN").classList.toggle("is-on",lang==="en");
     $("langNL").setAttribute("aria-pressed",String(lang==="nl"));
     $("langEN").setAttribute("aria-pressed",String(lang==="en"));
-    if(vault) $("libStats").textContent=vault.album.artist+" · "+vault.album.count+" / 14 tracks · "+Math.round(vault.album.duration/60)+" min · "+t("conceptpreview · 1 nummer volgt","concept preview · 1 track to follow");
-    if(current<0) $("pSub").textContent=t("Kies een track","Choose a track");
+    if(vault) $("libStats").textContent=vault.album.artist+" · "+vault.album.count+" / 14 tracks · "+Math.round(vault.album.duration/60)+" min · "+L("conceptpreview · 1 nummer volgt","concept preview · 1 track to follow");
+    if(current<0) $("pSub").textContent=L("Kies een track","Choose a track");
   }
   $("langNL").addEventListener("click",()=>applyLang("nl"));
   $("langEN").addEventListener("click",()=>applyLang("en"));
@@ -294,21 +294,21 @@ button,input{font:inherit}
     e.preventDefault();
     if(!vault||busy)return;
     const code=input.value.trim().toUpperCase();
-    if(!code){say(t("Vul je code in.","Enter your code."));return}
-    busy=true; btn.disabled=true; say(t("Sleutel afleiden…","Deriving key…"));
+    if(!code){say(L("Vul je code in.","Enter your code."));return}
+    busy=true; btn.disabled=true; say(L("Sleutel afleiden…","Deriving key…"));
     /* kleine vertraging na foute pogingenRemt brute force in de browser */
-    if(fails>=3){say(t("Even wachten…","Please wait…"));await new Promise(r=>setTimeout(r,4000))}
+    if(fails>=3){say(L("Even wachten…","Please wait…"));await new Promise(r=>setTimeout(r,4000))}
     try{
       const k=await derive(code);
       if(!await verify(k)) throw new Error("bad");
-      key=k; fails=0; input.value=""; say(t("Ontgrendeld.","Unlocked."),true);
+      key=k; fails=0; input.value=""; say(L("Ontgrendeld.","Unlocked."),true);
       buildLibrary();
       gate.classList.add("is-gone");
       lib.classList.add("is-on"); lib.setAttribute("aria-hidden","false");
       player.classList.add("is-on"); player.setAttribute("aria-hidden","false");
     }catch(err){
       fails++; input.setAttribute("aria-invalid","true");
-      say(fails>=3?t("Code klopt niet. Even pauzeren…","Incorrect code. Pausing…"):t("Deze code klopt niet.","That code is incorrect."));
+      say(fails>=3?L("Code klopt niet. Even pauzeren…","Incorrect code. Pausing…"):L("Deze code klopt niet.","That code is incorrect."));
     }finally{
       busy=false; btn.disabled=false;
       setTimeout(()=>input.removeAttribute("aria-invalid"),1200);
@@ -326,7 +326,7 @@ button,input{font:inherit}
       const ti=document.createElement("span"); ti.className="track__title"; ti.textContent=t.title;
       mid.appendChild(ti);
       if(t.credit){const c=document.createElement("span");c.className="track__credit";c.textContent=t.credit;mid.appendChild(c)}
-      const st=document.createElement("span"); st.className="track__state"; st.textContent="Afspeelbaar";
+      const st=document.createElement("span"); st.className="track__state"; st.textContent=L("Afspeelbaar","Playable");
       const d=document.createElement("span"); d.className="track__dur"; d.textContent=fmt(t.dur);
       b.append(n,mid,st,d);
       b.addEventListener("click",()=>play(i));
@@ -344,15 +344,15 @@ button,input{font:inherit}
     document.querySelectorAll(".track").forEach(el=>{
       const on=Number(el.dataset.i)===i;
       el.classList.toggle("is-playing",on);
-      el.querySelector(".track__state").textContent=on?"Speelt af":"Afspeelbaar";
+      el.querySelector(".track__state").textContent=on?L("Speelt af","Playing"):L("Afspeelbaar","Playable");
     });
     try{
-      $("pSub").textContent=t("Ontsleutelen…","Decrypting…");
+      $("pSub").textContent=L("Ontsleutelen…","Decrypting…");
       audio.src=await decryptTrack(i);
       $("pSub").textContent=t.credit||("PISCES · track "+String(i+1).padStart(2,"0"));
       await audio.play();
     }catch(err){
-      $("pSub").textContent=t("Kon track niet laden","Could not load track");
+      $("pSub").textContent=L("Kon track niet laden","Could not load track");
       $("pPlay").textContent="▶";
     }
   }
