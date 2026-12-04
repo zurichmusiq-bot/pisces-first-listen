@@ -127,6 +127,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
 @keyframes marq{to{transform:translateX(-50%)}}
 .hero__content{position:relative;z-index:2;width:100%;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform,opacity}
 .hero__eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+.hero__concept{font-family:var(--mono);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
 .hero__title{font-family:var(--display);font-weight:900;font-size:clamp(82px,19vw,290px);line-height:.84;letter-spacing:-.06em;
   text-transform:uppercase;position:relative;white-space:nowrap;
   background:linear-gradient(to top,#101a8e 0%,#2453e6 15%,#00c8ff 33%,var(--teal) 50%,var(--pink) 74%,#ffb36b 100%);
@@ -201,6 +202,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
 .album__toggle{display:block;margin:6px auto 20px;background:none;border:0;padding:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);border-bottom:2px solid var(--pink);cursor:pointer}
 .album__toggle:hover{color:var(--pink)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.album__preview{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-top:14px}
 .stat{padding:14px 18px;border-radius:16px;min-width:130px}
 .stat b{display:block;font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:var(--white)}
 .stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
@@ -449,15 +451,16 @@ body.settled main,body.settled .footer{transform:none;transition:none}
   </div>
   <div class="hero__content" id="heroContent">
     <p class="hero__eyebrow" data-nl="HET DEBUUTALBUM VAN CHAIKA" data-en="CHAIKA'S DEBUT ALBUM">HET DEBUUTALBUM VAN CHAIKA</p>
+    <p class="hero__concept" data-nl="CONCEPTPREVIEW · NOG NIET OFFICIEEL" data-en="CONCEPT PREVIEW · NOT OFFICIAL">CONCEPTPREVIEW · NOG NIET OFFICIEEL</p>
     <h1 class="hero__title" data-text="PISCES.">PISCES.</h1>
     <p class="hero__tagline" data-nl="Voel de diepte." data-en="Feel the depth.">Voel de diepte.</p>
     <p class="hero__tags"><span>R&amp;B / AFROBEAT / SOCA</span><span class="sep">·</span><span data-nl="CARIBISCHE ROOTS · LIVE GESPEELD" data-en="CARIBBEAN ROOTS · PLAYED LIVE">CARIBISCHE ROOTS · LIVE GESPEELD</span></p>
     <canvas class="hero__wave" id="heroWave" aria-hidden="true"></canvas>
     <div class="hero__actions">
       <a class="btn-pill btn-pill--fill" href="#pisces" data-nl="ONTDEK PISCES" data-en="DISCOVER PISCES">ONTDEK PISCES</a>
-      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener" data-nl="LUISTER OP SPOTIFY" data-en="LISTEN ON SPOTIFY">LUISTER OP SPOTIFY</a>
+      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO?si=6jDQ8NySR-auQDs4NxRm1Q" target="_blank" rel="noopener" data-nl="LUISTER OP SPOTIFY" data-en="LISTEN ON SPOTIFY">LUISTER OP SPOTIFY</a>
     </div>
-    <a class="hero__release" href="#live" data-nl="RELEASE-EVENT · 30 NOV 2026 · ROTTERDAM" data-en="RELEASE SHOW · 30 NOV 2026 · ROTTERDAM">RELEASE-EVENT · 30 NOV 2026 · ROTTERDAM</a>
+    <a class="hero__release" href="#live" data-nl="RELEASE-EVENT · DATUM NOG TE BEPALEN" data-en="RELEASE SHOW · DATE TBA">RELEASE-EVENT · DATUM NOG TE BEPALEN</a>
   </div>
   <div class="hero__scroll"><span>Scroll</span><div class="hero__scroll-line"></div></div>
 </header>
@@ -465,21 +468,23 @@ body.settled main,body.settled .footer{transform:none;transition:none}
 <!-- TICKER -->
 <div class="ticker" aria-label="Album details">
   <div class="ticker__track"><div class="ticker__group">
-    <span class="ticker__item ticker__item--hl">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
+    <span class="ticker__item ticker__item--hl" data-nl="12 ALBUMTRACKS" data-en="12 ALBUM TRACKS">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="+2 BONUSTRACKS" data-en="+2 BONUS TRACKS">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="R&amp;B / AFROBEAT / SOCA" data-en="R&amp;B / AFROBEAT / SOCA">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
     <span class="ticker__item" data-nl="CARIBISCHE ROOTS" data-en="CARIBBEAN ROOTS">CARIBISCHE ROOTS</span><span class="ticker__diamond"></span>
     <span class="ticker__item" data-nl="LIVE INSTRUMENTATIE" data-en="LIVE INSTRUMENTATION">LIVE INSTRUMENTATIE</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">PAPIAMENTU</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">30 NOV 2026 · ROTTERDAM</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="PAPIAMENTU" data-en="PAPIAMENTU">PAPIAMENTU</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="DATUM NOG TE BEPALEN" data-en="DATE TBA">DATUM NOG TE BEPALEN</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="CONCEPTPREVIEW" data-en="CONCEPT PREVIEW">CONCEPTPREVIEW</span><span class="ticker__diamond"></span>
   </div><div class="ticker__group" aria-hidden="true">
-    <span class="ticker__item ticker__item--hl">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">CARIBISCHE ROOTS</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">LIVE INSTRUMENTATIE</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">PAPIAMENTU</span><span class="ticker__diamond"></span>
-    <span class="ticker__item">30 NOV 2026 · ROTTERDAM</span><span class="ticker__diamond"></span>
+    <span class="ticker__item ticker__item--hl" data-nl="12 ALBUMTRACKS" data-en="12 ALBUM TRACKS">12 ALBUMTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="+2 BONUSTRACKS" data-en="+2 BONUS TRACKS">+2 BONUSTRACKS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="R&amp;B / AFROBEAT / SOCA" data-en="R&amp;B / AFROBEAT / SOCA">R&amp;B / AFROBEAT / SOCA</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="CARIBISCHE ROOTS" data-en="CARIBBEAN ROOTS">CARIBISCHE ROOTS</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="LIVE INSTRUMENTATIE" data-en="LIVE INSTRUMENTATION">LIVE INSTRUMENTATIE</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="PAPIAMENTU" data-en="PAPIAMENTU">PAPIAMENTU</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="DATUM NOG TE BEPALEN" data-en="DATE TBA">DATUM NOG TE BEPALEN</span><span class="ticker__diamond"></span>
+    <span class="ticker__item" data-nl="CONCEPTPREVIEW" data-en="CONCEPT PREVIEW">CONCEPTPREVIEW</span><span class="ticker__diamond"></span>
   </div></div>
 </div>
 
@@ -490,7 +495,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
     <p class="reveal" data-nl="Pisces is Chaika’s debuutalbum en een persoonlijk nieuw hoofdstuk. Ze verbindt haar Caribische achtergrond met een diepere, introspectieve sound — R&amp;B, Afrobeat en Soca, tot leven gebracht met live-instrumentatie." data-en="Pisces is Chaika’s debut album and a personal new chapter. She connects her Caribbean roots to a deeper, introspective sound — R&amp;B, Afrobeat and Soca, brought to life with live instrumentation.">Pisces is Chaika’s debuutalbum en een persoonlijk nieuw hoofdstuk. Ze verbindt haar Caribische achtergrond met een diepere, introspectieve sound — R&amp;B, Afrobeat en Soca, tot leven gebracht met live-instrumentatie.</p>
     <div class="album__more" id="albumMore"><div class="album__more-inner">
       <p data-nl="Het sterrenbeeld Vissen staat voor dualiteit, diepte, intuïtie en de kracht van water. Die symboliek loopt door de teksten, de beelden en de liveshow. Papiamentu speelt een belangrijke rol in het project." data-en="The Pisces sign stands for duality, depth, intuition and the power of water. That symbolism runs through the lyrics, the imagery and the live show. Papiamentu plays an important role in the project.">Het sterrenbeeld Vissen staat voor dualiteit, diepte, intuïtie en de kracht van water. Die symboliek loopt door de teksten, de beelden en de liveshow. Papiamentu speelt een belangrijke rol in het project.</p>
-      <p data-nl="Releasesdatum album: wordt nog bekendgemaakt. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen." data-en="Album release date: to be announced. Drums, percussion, bass and backing vocals are recorded live wherever possible.">Releasesdatum album: wordt nog bekendgemaakt. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen.</p>
+      <p data-nl="Releasedatum: nog niet definitief. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen." data-en="Release date: not final yet. Drums, percussion, bass and backing vocals are recorded live wherever possible.">Releasedatum: nog niet definitief. Drums, percussie, bas en backing vocals zijn zo veel mogelijk live opgenomen.</p>
     </div></div>
     <button class="album__toggle" id="albumToggle" aria-expanded="false" aria-controls="albumMore">Show more</button>
     <div class="stats">
@@ -498,10 +503,11 @@ body.settled main,body.settled .footer{transform:none;transition:none}
       <div class="stat glass reveal"><b>+2</b><span data-nl="bonustracks" data-en="bonus tracks">bonustracks</span></div>
       <div class="stat glass reveal"><b>Live</b><span data-nl="drums, percussie, bas" data-en="drums, percussion, bass">drums, percussie, bas</span></div>
     </div>
+    <p class="album__preview reveal" data-nl="CONCEPTPREVIEW · 13 VAN 14 TRACKS BESCHIKBAAR, 1 NUMMER VOLGT" data-en="CONCEPT PREVIEW · 13 OF 14 TRACKS AVAILABLE, 1 TRACK TO FOLLOW">CONCEPTPREVIEW · 13 VAN 14 TRACKS BESCHIKBAAR, 1 NUMMER VOLGT</p>
   </div>
   <figure class="album__art glass reveal">
     <img src="assets/pisces-artwork-1200.webp" alt="Pisces-artwork: zwart-witportret van Chaika, omringd door fijne lijntekeningen van vissen, met daarboven de titel Pisces.">
-    <figcaption class="album__chip">PISCES<span style="color:var(--pink)">.</span> Debuutalbum</figcaption>
+    <figcaption class="album__chip">PISCES<span style="color:var(--pink)">.</span> <span data-nl="Debuutalbum" data-en="Debut album">Debuutalbum</span></figcaption>
   </figure>
 </section>
 
@@ -530,16 +536,16 @@ body.settled main,body.settled .footer{transform:none;transition:none}
   <div class="live__inner">
     <span class="section__index">02 — LIVE</span>
     <h2 class="live__title reveal" data-nl="PISCES KOMT TOT LEVEN." data-en="PISCES COMES ALIVE.">PISCES KOMT TOT LEVEN.</h2>
-    <p class="live__copy reveal" data-nl="Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie volgen; houd Instagram in de gaten voor de laatste updates." data-en="Celebrate the arrival of Pisces live with Chaika and her band. Start time and ticket info will follow; keep an eye on Instagram for the latest updates.">Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie volgen; houd Instagram in de gaten voor de laatste updates.</p>
+    <p class="live__copy reveal" data-nl="Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie zijn nog niet definitief; houd Instagram in de gaten voor de laatste updates." data-en="Celebrate the arrival of Pisces live with Chaika and her band. Start time and ticket info are not final yet; keep an eye on Instagram for updates.">Vier de komst van Pisces live met Chaika en band. Aanvangstijd en ticketinformatie zijn nog niet definitief; houd Instagram in de gaten voor de laatste updates.</p>
     <div class="eventcard glass reveal">
       <div>
-        <span class="eventcard__date">MA 30 NOV 2026</span>
+        <span class="eventcard__date" data-nl="DATUM NOG TE BEPALEN" data-en="DATE TBA">DATUM NOG TE BEPALEN</span>
         <div class="eventcard__city">ROTTERDAM<span style="color:var(--pink)">,</span> NL</div>
         <div class="eventcard__venue">ZUIDPLEIN THEATER · PISCES RELEASE-EVENT</div>
       </div>
       <div class="eventcard__meta">
-        <span class="eventcard__pill" data-nl="AANVANG VOLGT" data-en="START TIME TBA">AANVANG VOLGT</span>
-        <span class="eventcard__pill" data-nl="TICKETS VOLGT" data-en="TICKETS TBA">TICKETS VOLGT</span>
+        <span class="eventcard__pill" data-nl="NOG TE BEPALEN" data-en="TBA">NOG TE BEPALEN</span>
+        <span class="eventcard__pill" data-nl="NOG TE BEPALEN" data-en="TBA">NOG TE BEPALEN</span>
       </div>
       <a class="eventcard__link" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener" data-nl="TICKETUPDATES OP INSTAGRAM ↗" data-en="TICKET UPDATES ON INSTAGRAM ↗">TICKETUPDATES OP INSTAGRAM ↗</a>
     </div>
@@ -549,7 +555,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
 <!-- 03 MERCH -->
 <section class="section section--center merch" id="merch">
   <div class="section__head"><span class="section__index">03 — MERCH</span><h2 class="section__title">PISCES MERCH.</h2></div>
-  <p class="merch__copy reveal" data-nl="Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden worden binnenkort bekendgemaakt." data-en="A first look at the Pisces collection. Prices, sizes and ordering details will be announced soon.">Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden worden binnenkort bekendgemaakt.</p>
+  <p class="merch__copy reveal" data-nl="Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden zijn nog niet definitief." data-en="A first look at the Pisces collection. Prices, sizes and ordering details are not final yet.">Een eerste blik op de Pisces-collectie. Prijzen, maten en bestelmogelijkheden zijn nog niet definitief.</p>
   <div class="merch__head">
     <div class="merch__nav"><button class="arrow" id="merchPrev" aria-label="Vorige">&larr;</button><button class="arrow" id="merchNext" aria-label="Volgende">&rarr;</button></div>
     <span class="section__index" data-nl="6 ONTWERPPREVIEWS" data-en="6 DESIGN PREVIEWS">6 ONTWERPPREVIEWS</span>
@@ -564,7 +570,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
   <div class="section__head"><span class="section__index" data-nl="04 — MUZIEK" data-en="04 — MUSIC">04 — MUZIEK</span><h2 class="section__title" data-nl="EERDER UITGEBRACHT." data-en="PREVIOUSLY RELEASED.">EERDER UITGEBRACHT.</h2></div>
   <div class="music__content glass reveal">
     <div class="releases" id="releases"></div>
-    <div class="music__foot"><a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener" data-nl="ALLE MUZIEK OP SPOTIFY ↗" data-en="ALL MUSIC ON SPOTIFY ↗">ALLE MUZIEK OP SPOTIFY ↗</a></div>
+    <div class="music__foot"><a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO?si=6jDQ8NySR-auQDs4NxRm1Q" target="_blank" rel="noopener" data-nl="ALLE MUZIEK OP SPOTIFY ↗" data-en="ALL MUSIC ON SPOTIFY ↗">ALLE MUZIEK OP SPOTIFY ↗</a></div>
   </div>
 </section>
 
@@ -577,7 +583,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
     <p class="reveal" data-nl="Met Pisces zet ze haar volgende stap: haar eigen geluid, haar eigen verhaal." data-en="With Pisces she takes her next step: her own sound, her own story.">Met Pisces zet ze haar volgende stap: haar eigen geluid, haar eigen verhaal.</p>
     <div class="about__links">
       <a class="chip" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-      <a class="chip" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗</a>
+      <a class="chip" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO?si=6jDQ8NySR-auQDs4NxRm1Q" target="_blank" rel="noopener">SPOTIFY ↗</a>
     </div>
   </div>
   <div class="about__photos reveal">
@@ -601,7 +607,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
     </div>
     <div class="follow__links">
       <a class="btn-pill btn-pill--fill" href="https://instagram.com/chaikadanoutah" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗</a>
+      <a class="btn-pill btn-pill--glass" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO?si=6jDQ8NySR-auQDs4NxRm1Q" target="_blank" rel="noopener">SPOTIFY ↗</a>
     </div>
   </div>
 </section>
@@ -736,7 +742,7 @@ body.settled main,body.settled .footer{transform:none;transition:none}
       <span class="release__meta">SINGLE · ${t.year}</span>
       <h3 class="release__name">${t.name}</h3>
       ${t.sub?`<span class="release__sub">${t.sub}</span>`:""}
-      <a class="release__link" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO" target="_blank" rel="noopener">SPOTIFY ↗ <span class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></span></a>
+      <a class="release__link" href="https://open.spotify.com/artist/42KCS9avZGZZoE2PRRRddO?si=6jDQ8NySR-auQDs4NxRm1Q" target="_blank" rel="noopener">SPOTIFY ↗ <span class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></span></a>
     </article>`).join("");
   document.querySelectorAll("#releases .reveal").forEach(el=>io.observe(el));
 

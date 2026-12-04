@@ -35,6 +35,9 @@ button,input{font:inherit}
 .top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--pad)}
 .top__logo{font-weight:900;font-size:20px;letter-spacing:-.05em;text-transform:uppercase}
 .top__logo i{font-style:normal;color:var(--pink)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lang button{border:0;background:none;border-radius:999px;padding:6px 11px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--grey);cursor:pointer}
+.lang button.is-on{background:var(--white);color:var(--black)}
 .top__back{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:4px}
 .top__back:hover{color:var(--white);border-color:var(--pink)}
 .top__lock{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);display:flex;align-items:center;gap:8px}
@@ -56,8 +59,8 @@ button,input{font:inherit}
 .gate__sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,36px);line-height:1.2;margin-top:16px;color:#ddd6e0}
 .gate__meta{margin-top:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);display:flex;gap:14px;flex-wrap:wrap}
 .gate__meta b{color:var(--white);font-weight:400}
-.gate__meta span::before{content:"·";color:var(--pink);margin-right:14px}
-.gate__meta span:first-child::before{content:none}
+.gate__meta > span::before{content:"·";color:var(--pink);margin-right:14px}
+.gate__meta > span:first-child::before{content:none}
 .gate__form{margin-top:38px;display:flex;flex-direction:column;gap:12px}
 .gate__label{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
 .gate__row{display:flex;gap:10px;flex-wrap:wrap}
@@ -146,31 +149,32 @@ button,input{font:inherit}
 <div class="top">
   <a class="top__logo" href="index.html">CHAIKA<i>.</i></a>
   <span class="top__lock">Private listening room</span>
-  <a class="top__back" href="index.html">← Terug naar de site</a>
+  <div class="lang" role="group" aria-label="Taal"><button id="langNL" class="is-on" aria-pressed="true" type="button">NL</button><button id="langEN" aria-pressed="false" type="button">EN</button></div>
+  <a class="top__back" href="index.html" data-nl="← Terug naar de site" data-en="← Back to the site">← Terug naar de site</a>
 </div>
 
 <!-- GATE -->
 <section class="gate" id="gate">
   <div class="gate__art">
     <img src="private/cover.jpg" alt="PISCES — CHAIKA albumhoes">
-    <span class="gate__chip">Nog niet uitgebracht</span>
+    <span class="gate__chip" data-nl="Nog niet uitgebracht" data-en="Not yet released">Nog niet uitgebracht</span>
   </div>
   <div class="gate__body">
     <span class="gate__index">00 — First listen</span>
     <h1 class="gate__title">Private<br>listening room.</h1>
-    <p class="gate__sub">Voor de fans die als eerste mogen luisteren.</p>
-    <p class="gate__meta"><span><b id="metaCount">13</b> tracks</span><span><b id="metaDur">32</b> min</span><span>Exclusief · niet gedeeld</span></p>
+    <p class="gate__sub" data-nl="Voor de fans die als eerste mogen luisteren." data-en="For the fans who get to listen first.">Voor de fans die als eerste mogen luisteren.</p>
+    <p class="gate__meta"><span><b id="metaCount">13</b> <span data-nl="van 14 tracks" data-en="of 14 tracks">van 14 tracks</span></span><span><b id="metaDur">32</b> min</span><span data-nl="Exclusief · niet gedeeld" data-en="Exclusive · not shared">Exclusief · niet gedeeld</span><span data-nl="1 nummer volgt" data-en="1 track to follow">1 nummer volgt</span></p>
 
     <form class="gate__form" id="form" autocomplete="off">
-      <label class="gate__label" for="code">Jouw toegangscode</label>
+      <label class="gate__label" for="code" data-nl="Jouw toegangscode" data-en="Your access code">Jouw toegangscode</label>
       <div class="gate__row">
         <input class="gate__input" id="code" name="code" type="password" placeholder="CODE" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
-        <button class="gate__btn" id="unlock" type="submit">Ontgrendelen</button>
+        <button class="gate__btn" id="unlock" type="submit" data-nl="Ontgrendelen" data-en="Unlock">Ontgrendelen</button>
       </div>
       <p class="gate__msg" id="msg" role="status" aria-live="polite"></p>
     </form>
 
-    <p class="gate__note"><strong>De code heb je van Chaika gekregen.</strong> Deel hem niet — de muziek is versleuteld opgeslagen en wordt pas hier, in jouw browser, ontsleuteld. Ververs de pagina en je moet de code opnieuw invullen.</p>
+    <p class="gate__note"><strong data-nl="De code heb je van Chaika gekregen." data-en="You received this code from Chaika.">De code heb je van Chaika gekregen.</strong> <span data-nl="Deel hem niet — de muziek is versleuteld opgeslagen en wordt pas hier, in jouw browser, ontsleuteld. Ververs de pagina en je moet de code opnieuw invullen." data-en="Don't share it — the music is stored encrypted and is only decrypted here, in your browser. Refresh the page and you'll need to enter the code again.">Deel hem niet — de muziek is versleuteld opgeslagen en wordt pas hier, in jouw browser, ontsleuteld. Ververs de pagina en je moet de code opnieuw invullen.</span></p>
     <div class="gate__err" id="ctxErr"></div>
   </div>
 </section>
@@ -180,9 +184,9 @@ button,input{font:inherit}
   <div class="lib__head">
     <div class="lib__cover"><img src="private/cover.jpg" alt=""></div>
     <div>
-      <span class="lib__eyebrow">Exclusive first listen · ontgrendeld</span>
+      <span class="lib__eyebrow" data-nl="Exclusive first listen · ontgrendeld" data-en="Exclusive first listen · unlocked">Exclusive first listen · ontgrendeld</span>
       <h2 class="lib__title">PISCES.</h2>
-      <p class="lib__sub">Voel de diepte.</p>
+      <p class="lib__sub" data-nl="Voel de diepte." data-en="Feel the depth.">Voel de diepte.</p>
       <p class="lib__stats" id="libStats"></p>
     </div>
   </div>
@@ -193,7 +197,7 @@ button,input{font:inherit}
   <div class="player__art"><img src="private/cover.jpg" alt=""></div>
   <div class="player__meta">
     <div class="player__t" id="pTitle">—</div>
-    <div class="player__s" id="pSub">Kies een track</div>
+    <div class="player__s" id="pSub" data-nl="Kies een track" data-en="Choose a track">Kies een track</div>
   </div>
   <div class="player__ctl">
     <button id="pPrev" aria-label="Vorige">⏮</button>
@@ -205,8 +209,8 @@ button,input{font:inherit}
 </div>
 
 <div class="foot">
-  <span>© 2026 CHAIKA. Alle rechten voorbehouden.</span>
-  <span>PISCES — tussen water en wijsheid.</span>
+  <span data-nl="© 2026 CHAIKA. Alle rechten voorbehouden." data-en="© 2026 CHAIKA. All rights reserved.">© 2026 CHAIKA. Alle rechten voorbehouden.</span>
+  <span data-nl="PISCES — tussen water en wijsheid." data-en="PISCES — between water and wisdom.">PISCES — tussen water en wijsheid.</span>
 </div>
 
 <script>
@@ -217,7 +221,20 @@ button,input{font:inherit}
   const $=(id)=>document.getElementById(id);
   const gate=$("gate"), lib=$("lib"), form=$("form"), input=$("code"), btn=$("unlock"), msg=$("msg");
   const player=$("player"), audio=new Audio(), urls=new Map();
-  let vault=null, key=null, current=-1, busy=false, fails=0;
+  let vault=null, key=null, current=-1, busy=false, fails=0, LANG="nl";
+  const t=(nl,en)=>LANG==="en"?en:nl;
+  function applyLang(lang){
+    LANG=lang; document.documentElement.lang=lang;
+    document.querySelectorAll("[data-nl]").forEach(el=>{const v=lang==="en"?el.getAttribute("data-en"):el.getAttribute("data-nl");if(v)el.textContent=v;});
+    $("langNL").classList.toggle("is-on",lang==="nl");
+    $("langEN").classList.toggle("is-on",lang==="en");
+    $("langNL").setAttribute("aria-pressed",String(lang==="nl"));
+    $("langEN").setAttribute("aria-pressed",String(lang==="en"));
+    if(vault) $("libStats").textContent=vault.album.artist+" · "+vault.album.count+" / 14 tracks · "+Math.round(vault.album.duration/60)+" min · "+t("conceptpreview · 1 nummer volgt","concept preview · 1 track to follow");
+    if(current<0) $("pSub").textContent=t("Kies een track","Choose a track");
+  }
+  $("langNL").addEventListener("click",()=>applyLang("nl"));
+  $("langEN").addEventListener("click",()=>applyLang("en"));
 
   const b64=(s)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
   const cat=(a,b)=>{const u=new Uint8Array(a.length+b.length);u.set(a,0);u.set(b,a.length);return u};
@@ -238,7 +255,7 @@ button,input{font:inherit}
       vault=v;
       $("metaCount").textContent=v.album.count;
       $("metaDur").textContent=Math.round(v.album.duration/60);
-      $("libStats").textContent=v.album.artist+" · "+v.album.count+" tracks · "+Math.round(v.album.duration/60)+" min · exclusieve preview";
+      applyLang(LANG);
     })
     .catch(()=>{
       $("ctxErr").classList.add("show");
@@ -277,21 +294,21 @@ button,input{font:inherit}
     e.preventDefault();
     if(!vault||busy)return;
     const code=input.value.trim().toUpperCase();
-    if(!code){say("Vul je code in.");return}
-    busy=true; btn.disabled=true; say("Sleutel afleiden…");
+    if(!code){say(t("Vul je code in.","Enter your code."));return}
+    busy=true; btn.disabled=true; say(t("Sleutel afleiden…","Deriving key…"));
     /* kleine vertraging na foute pogingenRemt brute force in de browser */
-    if(fails>=3){say("Even wachten…");await new Promise(r=>setTimeout(r,4000))}
+    if(fails>=3){say(t("Even wachten…","Please wait…"));await new Promise(r=>setTimeout(r,4000))}
     try{
       const k=await derive(code);
       if(!await verify(k)) throw new Error("bad");
-      key=k; fails=0; input.value=""; say("Ontgrendeld.",true);
+      key=k; fails=0; input.value=""; say(t("Ontgrendeld.","Unlocked."),true);
       buildLibrary();
       gate.classList.add("is-gone");
       lib.classList.add("is-on"); lib.setAttribute("aria-hidden","false");
       player.classList.add("is-on"); player.setAttribute("aria-hidden","false");
     }catch(err){
       fails++; input.setAttribute("aria-invalid","true");
-      say(fails>=3?"Code klopt niet. Even pauzeren…":"Deze code klopt niet.");
+      say(fails>=3?t("Code klopt niet. Even pauzeren…","Incorrect code. Pausing…"):t("Deze code klopt niet.","That code is incorrect."));
     }finally{
       busy=false; btn.disabled=false;
       setTimeout(()=>input.removeAttribute("aria-invalid"),1200);
@@ -330,12 +347,12 @@ button,input{font:inherit}
       el.querySelector(".track__state").textContent=on?"Speelt af":"Afspeelbaar";
     });
     try{
-      $("pSub").textContent="Ontsleutelen…";
+      $("pSub").textContent=t("Ontsleutelen…","Decrypting…");
       audio.src=await decryptTrack(i);
       $("pSub").textContent=t.credit||("PISCES · track "+String(i+1).padStart(2,"0"));
       await audio.play();
     }catch(err){
-      $("pSub").textContent="Kon track niet laden";
+      $("pSub").textContent=t("Kon track niet laden","Could not load track");
       $("pPlay").textContent="▶";
     }
   }
@@ -360,6 +377,7 @@ button,input{font:inherit}
     audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;
   });
   window.addEventListener("beforeunload",()=>{for(const u of urls.values())URL.revokeObjectURL(u)});
+  applyLang("nl");
 })();
 </script>
 </body>
